@@ -1,3 +1,7 @@
+0.17.35
+- Continue automatically at natural episode end with Still Watching checks, including when the credits countdown is off.
+- Set a custom Next Episode countdown in seconds.
+
 0.17.34
 - Save the last ten searches per device and let users repeat or clear them.
 

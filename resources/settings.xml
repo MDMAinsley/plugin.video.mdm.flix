@@ -25,7 +25,8 @@
     <setting id="episode_feedback_prompt" type="bool" label="Offer a rating after Skip Intro" default="false" />
     <setting type="action" label="Manage local timing feedback" action="RunPlugin(plugin://plugin.video.mdm.flix/?action=timing_feedback&amp;manage=1)" />
     <setting id="episode_next_enabled" type="bool" label="Show Next episode prompt" default="true" />
-    <setting id="episode_next_autoplay" type="bool" label="Automatically play the next episode after 10 seconds" default="true" />
+    <setting id="episode_next_autoplay" type="bool" label="Use the Next Episode autoplay countdown" default="true" />
+    <setting id="episode_next_countdown" type="integer" label="Seconds until Next Episode autoplay (1–600)" default="10" />
     <setting id="episode_still_watching_after" type="select" label="Automatic episodes before Are you still watching? (0 = Off)" values="0|1|2|3|4|5|6|7|8|9|10" default="3" />
     <setting id="episode_prefer_chapters" type="bool" label="Prefer labelled chapters; use chosen timings as fallback" default="true" />
     <setting id="episode_next_mode" type="select" label="Next episode trigger" values="Chapters|Watch percentage|Seconds from end" default="Chapters" />

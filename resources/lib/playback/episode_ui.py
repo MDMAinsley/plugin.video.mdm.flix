@@ -154,7 +154,7 @@ def play_next(addon,core,params):
         if not owned():return
         if not next_item:
             xbmcgui.Dialog().notification('MDM Flix','No next aired episode is available yet.',xbmcgui.NOTIFICATION_INFO,4000);return
-        automatic = params.get('next_autoplay') == '1' and configuration(addon)['next_autoplay']
+        automatic = params.get('next_autoplay') == '1'
         action='autoplay' if automatic or addon.getSetting('playback_mode')=='Autoplay' else 'sources'
         options=dict(next_item,action=action,resume_mode='resume')
         if player.isPlayingVideo():player.stop()

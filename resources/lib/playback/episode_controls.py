@@ -78,6 +78,7 @@ class Controls:
         self.intro_end = None
         self.next_start = None
         self.credits_token = None
+        self.end_dispatched = None
         self.chapter_key=None;self.marking_due=0;self.feedback_due=None
         self.timing=None;self.external_intro=None;self.external_outro=None;self.observed_duration=0;self.community_intro=[];self.community_outro=[];self.audio_intro=None;self.shared_intro=None;self.shared_outro=None;self.estimated_intro=None;self.audio_hint_signature=None;self.shared_request=None
 
@@ -103,7 +104,7 @@ class Controls:
         next_kind=kind in ('next','still')
         holder={'done':False,'until':None if kind=='intro' or next_kind else time.monotonic()+15,
                 'token':token,'kind':kind,'start':window_start,'end':window_end,'online':online,
-                'countdown':countdown,'clock':None,'ready':False}
+                'countdown':countdown,'countdown_total':countdown,'clock':None,'ready':False}
         if next_kind:
             if self.valid(token):next_prompt.offer(token,self.item,target)
             holder['reopen']=lambda:self.prompt(kind,title,label,accept,position,duration,
@@ -137,7 +138,7 @@ class Controls:
                 eligible=valid()
                 holder['choice']=choice
             if next_kind and choice==11:
-                if kind=='next' and countdown is not None and eligible and not (stop or dismiss_only):
+                if kind=='next' and eligible and not (stop or dismiss_only):
                     self.autoplay_count = 0
                     self.credits_token = token
                 else:
@@ -170,7 +171,7 @@ class Controls:
             holder['choose'](20)
             return
         try:
-            holder['dialog'].getControl(20).setPercent(100*(1-holder['countdown']/next_prompt.COUNTDOWN))
+            holder['dialog'].getControl(20).setPercent(100*(1-holder['countdown']/holder.get('countdown_total',next_prompt.COUNTDOWN)))
         except (KeyError, RuntimeError):
             pass
 
@@ -245,26 +246,35 @@ class Controls:
             if not config['enabled'] or not config['next_enabled']:
                 next_prompt.clear()
                 self.dismiss()
-            elif self.credits_token == self.token:
+            elif self.end_dispatched == self.token:
+                return
+            elif self.dialog and self.dialog.get('choice') in (10,12,20):
+                return
+            else:
+                target = self.next_lookup.get('target') if self.next_lookup else None
+                if self.next_lookup and not self.next_lookup['done']:
+                    return
+                if self.core and not target:
+                    next_prompt.clear()
+                    self.dismiss()
+                    return
+                if (config['check_after'] and self.autoplay_count >= config['check_after']
+                        and not self.unattended):
+                    if self.dialog and self.dialog['kind'] == 'still':
+                        if self.dialog['done'] and self.dialog.get('choice') is None:
+                            self.dialog['reopen']()
+                        return
+                    self.dismiss()
+                    show = self.item.get('tvshowtitle')
+                    title = f'Are you still watching “{show}”?' if show else 'Are you still watching?'
+                    self.prompt('still', title, 'Ask again later', self.next, 0, 0, target=target)
+                    return
+                self.end_dispatched = self.token
                 self.credits_token = None
                 self.dismiss()
-                if config['next_autoplay']:
-                    self.next(token=self.token,automatic=True,count=1,unattended=self.unattended)
-                else:
-                    next_prompt.clear()
-                return
-            elif self.dialog and self.dialog['done']:
-                choice=self.dialog.get('choice')
-                if choice==11:next_prompt.clear()
-                elif choice in (10,12,20):
-                    self.dialog=None
-                    return
-                else:
-                    self.dialog['reopen']()
-                    return
-            else:
-                if self.dialog and config['next_autoplay']:
-                    self.count_down(self.dialog,time.monotonic())
+                self.next(token=self.token, automatic=True,
+                          count=min(self.autoplay_count+1,next_prompt.MAX_CHECK_AFTER),
+                          unattended=self.unattended)
                 return
         if token!=self.token:
             next_prompt.clear()
@@ -273,6 +283,7 @@ class Controls:
             self.dismiss();self.token=None;self.item=None;self.shown=set();self.chapters=[];self.chapter_attempts=0;self.chapter_due=0;self.config_due=0
             self.previous_position = self.intro_end = self.next_start = None
             self.credits_token = None
+            self.end_dispatched = None
             self.next_lookup=None;self.autoplay_count=0;self.unattended=False
             self.timing=None;self.external_intro=None;self.external_outro=None;self.observed_duration=0;self.community_intro=[];self.community_outro=[];self.audio_intro=None;self.shared_intro=None;self.shared_outro=None;self.estimated_intro=None;self.audio_hint_signature=None;self.shared_request=None;self.marking_due=0;self.feedback_due=None
             if token:
@@ -342,6 +353,12 @@ class Controls:
                 self.next_lookup={'done':False,'target':None}
                 threading.Thread(target=self.resolve_next,args=(self.item,self.next_lookup),
                                  name='MDM-NextEpisode',daemon=True).start()
+            if config['next_enabled']:
+                # Arm natural-end continuation before the credits prompt appears.
+                pending = next_prompt.read()
+                if pending is None:
+                    target = self.next_lookup.get('target') if self.next_lookup else None
+                    next_prompt.offer(self.token, self.item, target)
             if self.dialog:
                 if self.dialog['done']:
                     if self.dialog.get('kind') in ('next','still') and self.dialog.get('choice') is None:
@@ -457,7 +474,7 @@ class Controls:
                     title='S{season:02d}  E{episode:02d}'.format(**target) if target else ''
                     self.prompt('next',title,'Next Episode',self.next,position,duration,
                                 window_start=trigger,target=target,
-                                countdown=next_prompt.COUNTDOWN if automatic else None)
+                                countdown=config['countdown'] if automatic else None)
         except (EpisodeError,RuntimeError):
             # Episode assistance must never stop playback or the progress observer.
             self.dismiss()
