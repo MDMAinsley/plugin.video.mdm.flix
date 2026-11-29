@@ -1,3 +1,6 @@
+0.17.36
+- Show the editable Next Episode countdown in Kodi settings and correct the timing range labels.
+
 0.17.35
 - Continue automatically at natural episode end with Still Watching checks, including when the credits countdown is off.
 - Set a custom Next Episode countdown in seconds.
