@@ -148,3 +148,11 @@ IntroDB currently supplies episode-level timings without release runtime, so tho
 Settings → Connection / file size → Intro runtime-match priority controls Off / Tie-breaker / Prefer runtime match. Only explicit reported file runtime or a 90-day observed runtime can receive a boost. TMDB catalogue duration is only a lookup hint. Many scrapers do not report file runtimes, so unknown sources remain neutral. Debrid grouping and hard quality/size/connection filters still apply.
 
 One background worker fetches at most three runtime versions per episode job, uses a bounded durable queue, per-provider daily budget and backoff, caches successful ranges for seven days and no-data for one day. Local SQLite metadata caches are bounded; no video/audio or new artwork cache. Outages and no coverage fall back to existing chapters/manual/percentage/remaining settings without blocking playback.
+
+### Quality and size preferences
+
+Choose Selected quality = 1080p and Quality filter = Exact to exclude lower, higher and unknown reported qualities. Source order = Smallest sorts known reported sizes ascending within each access group; Largest reverses that order. Unknown sizes stay last. AllDebrid checks the selected file against the same quality and size filters. Reported torrent/package sizes may differ from the selected episode file.
+
+### Episode continuation
+
+MDM shared catalogue matches are the sole automatic timing provider. Streams are never selected for embedded chapters or IntroDB timing matches. Watch percentage and Seconds from end use their own selected values; MDM timings falls back to Seconds from end when no matched marker exists. The countdown setting controls early autoplay only. Natural file end continues to the next episode even with countdown disabled, subject to the Still Watching gate, episode controls being enabled and a released successor being available. Stop, playback error and switching away cancel end ownership. Source-local not-ready failures try another eligible source within the configured attempt limit and 75-second resolution budget; cancellation, account errors and service cooldowns stop the run.
