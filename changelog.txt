@@ -1,3 +1,7 @@
+0.17.38
+- Playback continuation follows the next aired episode even when later episodes are already watched.
+- Preserve watched filtering for homepage recommendations without suppressing rewatch prompts or end-of-file autoplay.
+
 0.17.37
 - Exact quality filtering and smallest/largest source ordering without chapter preferences.
 - Independent episode triggers, catalogue-only timing lookup and early natural-end continuation.

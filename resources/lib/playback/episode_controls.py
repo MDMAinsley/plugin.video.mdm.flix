@@ -177,12 +177,10 @@ class Controls:
     def resolve_next(self,item,lookup):
         from resources.lib.catalogue.tmdb import TMDB,CatalogueError
         from resources.lib.playback.episode_ui import following
-        from resources.lib.playback.progress import ProgressError
-        from resources.lib.playback.viewing import Viewing
         try:
-            try:watched=Viewing(self.addon).watched_keys()
-            except ProgressError:watched=()
-            lookup['target']=following(TMDB(self.addon,self.core),item['tmdb_id'],item['season'],item['episode'],watched=watched)
+            # Playback follows aired episode order, including rewatches. Watched
+            # filtering belongs only to the homepage's unwatched recommendations.
+            lookup['target']=following(TMDB(self.addon,self.core),item['tmdb_id'],item['season'],item['episode'])
         except (CatalogueError,RuntimeError):
             lookup['error']=True
             lookup['retry_at']=time.monotonic()+15

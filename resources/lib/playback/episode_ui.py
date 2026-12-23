@@ -141,16 +141,12 @@ def play_next(addon,core,params):
             return item['media_type']=='episode' and all(str(item[k])==str(params.get(k)) for k in ('tmdb_id','season','episode'))
         if not owned():return
         identifier=number(params.get('tmdb_id'),1);season=number(params.get('season'));episode=number(params.get('episode'),1)
-        try:
-            watched=Viewing(addon).watched_keys() if addon.getSetting('progress_enabled')!='false' else ()
-        except ProgressError:
-            watched=()
         pending=next_prompt.read()
         target=pending.get('target') if pending and pending['token']==token else None
         next_item=(dict(media_type='episode',tmdb_id=identifier,season=number(target['season']),
                         episode=number(target['episode'],1))
                    if target and target['tmdb_id']==identifier
-                   else following(TMDB(addon,core),identifier,season,episode,watched=watched))
+                   else following(TMDB(addon,core),identifier,season,episode))
         if not owned():return
         if not next_item:
             xbmcgui.Dialog().notification('MDM Flix','No next aired episode is available yet.',xbmcgui.NOTIFICATION_INFO,4000);return
