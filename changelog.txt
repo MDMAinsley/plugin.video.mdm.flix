@@ -1,3 +1,8 @@
+0.17.39
+- Optional lower-quality fallback preserves preferred quality and size order.
+- Retry lower quality tiers after preferred sources fail within the shared resolution budget.
+- Include quality mode and fallback in source cache identity.
+
 0.17.38
 - Playback continuation follows the next aired episode even when later episodes are already watched.
 - Preserve watched filtering for homepage recommendations without suppressing rewatch prompts or end-of-file autoplay.

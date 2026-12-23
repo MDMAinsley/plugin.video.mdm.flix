@@ -3,7 +3,7 @@
   <category label="General">
     <setting id="scraper_provider" type="select" label="Scraper Provider" values="Auto|MDM Link|CocoScrapers" default="Auto" />
     <setting id="playback_mode" type="select" label="Playback Mode" values="Source Select|Autoplay" default="Source Select" />
-    <setting id="autoplay_attempts" type="select" label="Autoplay maximum sources" values="1|2|3|5|10" default="3" />
+    <setting id="autoplay_attempts" type="select" label="Autoplay attempts (per quality with fallback)" values="1|2|3|5|10" default="3" />
     <setting id="last_autoplay_summary" type="text" label="Legacy Autoplay summary (unused)" default="" visible="false" />
   </category>
   <category label="Search">
@@ -54,6 +54,7 @@
   <category label="Device tuning">
     <setting id="device_quality_max" type="select" label="Selected quality" default="Unlimited" values="Unlimited|720p|1080p|4K" />
     <setting id="device_quality_mode" type="select" label="Quality filter" values="Maximum|Exact" default="Maximum" />
+    <setting id="device_quality_fallback" type="bool" label="Try lower qualities if preferred quality cannot play" default="true" />
     <setting id="device_unknown_quality" type="select" label="Unknown source quality" default="Show" values="Show|Hide" />
     <setting id="device_workers" type="integer" label="Provider workers" default="6" />
     <setting id="device_search_timeout" type="integer" label="Search budget (10-120 seconds)" default="45" />

@@ -14,14 +14,14 @@ MAX_BYTES = 512 * 1024
 MAX_SEARCHES = 4
 FLIX_SETTINGS = (
     'scraper_provider', 'alldebrid_enabled', 'alldebrid_api_key',
-    'device_quality_max', 'device_unknown_quality', 'device_max_size_gib',
+    'device_quality_max', 'device_quality_mode', 'device_quality_fallback', 'device_unknown_quality', 'device_max_size_gib',
     'device_unknown_size', 'device_connection_mbps', 'device_unknown_bitrate',
     'device_slow_sources', 'device_source_order', 'device_search_timeout',
     'device_request_timeout', 'device_workers',
 )
 LINK_SETTINGS = (
     'source_mode', 'alldebrid_enabled', 'alldebrid_api_key', 'provider_archive',
-    'provider_torrentio', 'provider_torrentio_proxy', 'device_torrentio_ipv4', 'device_quality_max', 'device_unknown_quality',
+    'provider_torrentio', 'provider_torrentio_proxy', 'device_torrentio_ipv4', 'device_quality_max', 'device_quality_mode', 'device_quality_fallback', 'device_unknown_quality',
     'provider_torznab_enabled', 'provider_torznab_url', 'provider_torznab_api_key',
     'device_max_size_gib', 'device_unknown_size', 'device_connection_mbps',
     'device_unknown_bitrate', 'device_slow_sources', 'device_source_order',

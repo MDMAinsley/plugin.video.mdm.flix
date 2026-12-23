@@ -151,8 +151,10 @@ One background worker fetches at most three runtime versions per episode job, us
 
 ### Quality and size preferences
 
-Choose Selected quality = 1080p and Quality filter = Exact to exclude lower, higher and unknown reported qualities. Source order = Smallest sorts known reported sizes ascending within each access group; Largest reverses that order. Unknown sizes stay last. AllDebrid checks the selected file against the same quality and size filters. Reported torrent/package sizes may differ from the selected episode file.
+Choose Selected quality = 1080p and Quality filter = Exact with lower-quality fallback enabled to prefer 1080p, then lower known qualities. Disable "Try lower qualities if preferred quality cannot play" for strict 1080p only. Higher and unknown qualities remain excluded. Source order = Smallest sorts known reported sizes ascending within each access group; Largest reverses that order. Unknown sizes stay last. AllDebrid checks the selected file against the same quality and size filters. Reported torrent/package sizes may differ from the selected episode file.
 
 ### Episode continuation
 
 MDM shared catalogue matches are the sole automatic timing provider. Streams are never selected for embedded chapters or IntroDB timing matches. Watch percentage and Seconds from end use their own selected values; MDM timings falls back to Seconds from end when no matched marker exists. The countdown setting controls early autoplay only. Natural file end continues to the next episode even with countdown disabled, subject to the Still Watching gate, episode controls being enabled and a released successor being available. Stop, playback error and switching away cancel end ownership. Source-local not-ready failures try another eligible source within the configured attempt limit and 75-second resolution budget; cancellation, account errors and service cooldowns stop the run.
+
+Lower-quality fallback retains all size, connection, provider and account limits. Source-local failures permit another candidate; cancellation and account/service errors still stop. Flix limits attempts per quality and uses one 75-second resolution budget, with at most 30 candidates total.

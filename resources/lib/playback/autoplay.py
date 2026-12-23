@@ -1,4 +1,5 @@
 """Bounded sequential resolution, respecting current filters and failure classes."""
+from resources.lib import device_policy
 from resources.lib.playback import resolution_report
 from itertools import islice
 import xbmc
@@ -20,6 +21,14 @@ def attempts(addon):
 
 def diagnostic(addon):
     return resolution_report.read(addon)
+
+
+def candidates_by_quality(rows, alternate, addon):
+    """Do not search the alternate scraper unless the first source actually fails."""
+    if not rows:return
+    yield rows[0]
+    remaining=rows[1:]+(list(alternate()) if alternate else [])
+    yield from sort_sources(remaining,addon)
 
 
 def run(nav, addon, core, log, params, search, resolve, play_url, failed):
@@ -64,7 +73,10 @@ def run(nav, addon, core, log, params, search, resolve, play_url, failed):
         if not unique:
             save("no_sources")
             raise PlaybackError("No sources remain under your current provider, quality, size and connection preferences.")
-        limit = attempts(addon) if fallback else min(attempts(addon), len(unique))
+        tiered = device_policy.fallback_enabled(addon)
+        per_quality = attempts(addon)
+        limit = 30 if tiered else attempts(addon) if fallback else min(attempts(addon), len(unique))
+        tried_quality = {}
         monitor = xbmc.Monitor()
         last_failure = None
 
@@ -79,8 +91,13 @@ def run(nav, addon, core, log, params, search, resolve, play_url, failed):
                 yield source
 
         with autoplay_context.bounded(75):
-            candidates = with_fallback(unique, alternate if fallback else None)
-            for index, source in enumerate(islice(candidates, limit), 1):
+            candidates = (candidates_by_quality(unique,alternate if fallback else None,addon) if tiered
+                          else with_fallback(unique,alternate if fallback else None))
+            for source in (candidates if tiered else islice(candidates,limit)):
+                tier = device_policy.height(source)
+                if report['attempted'] >= limit:break
+                if tiered and tried_quality.get(tier,0) >= per_quality:continue
+                index = report['attempted']+1
                 autoplay_context.check()
                 if monitor.abortRequested():
                     raise Cancelled("Playback cancelled.")
@@ -88,6 +105,7 @@ def run(nav, addon, core, log, params, search, resolve, play_url, failed):
                 if not sort_sources([source], addon):
                     continue
                 report['provider'] = source.get('provider_id')
+                tried_quality[tier] = tried_quality.get(tier,0)+1
                 report["attempted"] += 1; save("resolving")
                 try:
                     url = resolve(source, addon, core, log, attempt=(index, limit))
@@ -108,6 +126,11 @@ def run(nav, addon, core, log, params, search, resolve, play_url, failed):
                 with tracking_source(source, addon, params.get('episode_chain')):
                     play_url(url, source.get("label", "MDM Flix"))
                 handed_off = True
+                if tiered and tier < device_policy.CAPS[device_policy.limit(addon)]:
+                    try:
+                        xbmcgui.Dialog().notification('MDM Flix','Playing {} fallback (preferred {}).'.format(
+                            source.get('quality') or str(tier)+'p',device_policy.limit(addon)),xbmcgui.NOTIFICATION_INFO,4000)
+                    except RuntimeError:pass
                 if not save("handoff"):
                     xbmcgui.Dialog().notification("MDM Flix", "Video handed to Kodi; latest diagnostic could not be saved.")
                 return
