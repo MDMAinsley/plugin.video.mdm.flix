@@ -40,7 +40,7 @@ def fetch(provider,query,timeout=4):
     except (OSError,ValueError):raise FetchError('Service unavailable') from None
 
 
-def enabled(addon):return addon.getSetting('episode_timing_lookup')!='false'
+def enabled(addon):return False  # MDM shared catalogue is the sole online timing provider.
 
 
 def enqueue(addon,item,duration=0):
@@ -102,7 +102,6 @@ class Worker:
 
 def start(addon,monitor):
     def run():
-        worker=Worker(addon)
         catalogue_due=0
         while not monitor.waitForAbort(1):
             try:
@@ -112,7 +111,6 @@ def start(addon,monitor):
                 elif time.monotonic()>=catalogue_due:
                     refresh(addon)
                     catalogue_due=time.monotonic()+900
-                worker.tick()
             except (TimingError,ValueError,TypeError,KeyError):pass
     thread=threading.Thread(target=run,name='MDM-TimingLookup',daemon=True);thread.start();return thread
 

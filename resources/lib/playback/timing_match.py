@@ -32,7 +32,7 @@ def assess(rows,duration,chapters=(),mode='Best available'):
     if results:return max(results,key=lambda value:(value['score'],-value['delta'] if value['delta'] is not None else -86400,-value['end_gap'] if value['end_gap'] is not None else -86400))
     return dict(unknown,status='mismatch' if rejected else 'unknown',reason=rejection)
 
-def enabled(addon):return addon.getSetting('episode_stream_matching')!='false'
+def enabled(addon):return False  # Sources are selected by user filters, never timing data.
 
 def order(addon,rows):
     if not enabled(addon):return rows

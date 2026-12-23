@@ -43,11 +43,11 @@ def configuration(addon,preset=None):
                 next_autoplay=enabled(addon,'episode_next_autoplay'),
                 countdown=int(bounded_setting(addon,'episode_next_countdown',10,1,600)),
                 check_after=int(bounded_setting(addon,'episode_still_watching_after',DEFAULT_CHECK_AFTER,0,MAX_CHECK_AFTER)),
-                next_mode=addon.getSetting('episode_next_mode') or 'Chapters',
+                next_mode=addon.getSetting('episode_next_mode') or 'MDM timings',
                 percent=bounded_setting(addon,'episode_next_percent',95,50,99),
                 remaining=bounded_setting(addon,'episode_next_seconds',60,5,600),
                 intro_enabled=enabled(addon,'episode_intro_enabled'),
-                prefer_chapters=enabled(addon,'episode_prefer_chapters'),
+                prefer_chapters=False,
                 intro_mode=preset.get('intro_mode','Chapters'),
                 start=preset.get('start',0),end=preset.get('end',0))
 
@@ -104,11 +104,8 @@ def intro_range(config,chapters,duration,external=None):
 def next_at(config,chapters,duration,external=None):
     if not config['enabled'] or not config['next_enabled'] or duration<60:return None
     mode=config['next_mode']
-    if mode=='Chapters' or config.get('prefer_chapters',True):
-        for start,name in chapters:
-            if named(name,CREDITS) and duration*.5<=start<=duration-3:return start
+    if mode in ('Chapters','MDM timings'):
         if external is not None and duration*.5<=external<=duration-3:return external
-        if mode=='Chapters':mode='Seconds from end'
     if mode=='Watch percentage':return duration*config['percent']/100
     # Never offer Next episode in the opening half of a short file.
     return max(duration*.5,duration-config['remaining'])

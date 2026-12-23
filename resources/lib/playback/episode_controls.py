@@ -114,14 +114,13 @@ class Controls:
             if (holder.get('cancelled') or holder['until'] is not None and time.monotonic()>=holder['until']
                     or not (self.next_valid(token) if next_kind else self.valid(token))):return False
             try:
-                config=configuration(self.addon,Presets(self.addon).get(self.item['tmdb_id']))
+                config=self.read_config()
                 if not config['enabled'] or not config['intro_enabled' if kind in ('intro','mark_intro','rate_intro') else 'next_enabled']:return False
                 if kind in ('intro','mark_intro','rate_intro') and config['intro_mode']=='Off':return False
                 if next_kind:
                     if next_prompt.owns(self.player,token,self.item):return True
                 at=finite(self.player.getTime());length=finite(self.player.getTotalTime())
                 if runtime_matched and kind!='next' and abs(length-duration)>5:return False
-                if online and kind!='next' and self.addon.getSetting('episode_timing_lookup')=='false':return False
                 if window_end is not None:
                     start=window_start if window_start is not None else position-2
                     return start<=at<window_end and window_end<length-30
@@ -185,7 +184,8 @@ class Controls:
             except ProgressError:watched=()
             lookup['target']=following(TMDB(self.addon,self.core),item['tmdb_id'],item['season'],item['episode'],watched=watched)
         except (CatalogueError,RuntimeError):
-            pass
+            lookup['error']=True
+            lookup['retry_at']=time.monotonic()+15
         finally:
             lookup['done']=True
 
@@ -236,11 +236,34 @@ class Controls:
         if token and self.token == token:
             self.autoplay_count = 0
 
+    def read_config(self):
+        # An unavailable presets database must not disable ordinary episode controls.
+        try:preset=Presets(self.addon).get(self.item['tmdb_id'])
+        except EpisodeError:preset=None
+        return configuration(self.addon,preset)
+
+    def refresh_shared(self, duration):
+        """Optional catalogue evidence cannot interrupt continuation or timed prompts."""
+        self.shared_intro=self.shared_outro=None
+        if not self.timing:return
+        try:
+            from resources.lib.playback import audio_timing,shared_timing
+            digest=audio_timing.file_digest(self.player)
+            if digest != self.shared_request:
+                shared_timing.request_match(self.addon,digest,self.item)
+                self.shared_request=digest
+            shared=shared_timing.matched_timings(self.addon,digest,self.item,duration,token=self.token)
+            self.shared_intro=shared.get('intro')
+            self.shared_outro=shared.get('outro')
+        except Exception:
+            # The catalogue is optional. Leave markers absent and use the chosen trigger.
+            pass
+
     def tick(self):
         token=current_token(self.player)
         from resources.lib.playback import next_prompt
         if token is None and self.item and next_prompt.owns(self.player,self.token,self.item):
-            try:config=configuration(self.addon,Presets(self.addon).get(self.item['tmdb_id']))
+            try:config=self.read_config()
             except EpisodeError:
                 next_prompt.clear();self.dismiss();return
             if not config['enabled'] or not config['next_enabled']:
@@ -254,7 +277,7 @@ class Controls:
                 target = self.next_lookup.get('target') if self.next_lookup else None
                 if self.next_lookup and not self.next_lookup['done']:
                     return
-                if self.core and not target:
+                if self.core and not target and not (self.next_lookup and self.next_lookup.get('error')):
                     next_prompt.clear()
                     self.dismiss()
                     return
@@ -295,51 +318,28 @@ class Controls:
                     self.timing=candidate.get('timing')
                     available(True)
         if not self.item or not self.valid(self.token):return
+        if self.next_lookup and self.next_lookup.get('error') and time.monotonic()>=self.next_lookup.get('retry_at',0):
+            self.next_lookup=None
+        self.config=self.read_config()
+        config=self.config
+        if config['enabled'] and config['next_enabled']:
+            if next_prompt.read() is None:
+                next_prompt.offer(self.token,self.item)
+            if self.core and self.next_lookup is None:
+                self.next_lookup={'done':False,'target':None}
+                threading.Thread(target=self.resolve_next,args=(self.item,self.next_lookup),
+                                 name='MDM-NextEpisode',daemon=True).start()
         try:
             position=finite(self.player.getTime())
             self.update_prompt_position(position)
+            if config['enabled'] and config['next_enabled'] and next_prompt.read() is None:
+                next_prompt.offer(self.token,self.item)
             duration=finite(self.player.getTotalTime())
             if not duration or position>duration:return
             now=time.monotonic()
             if now>=self.config_due:
-                self.config=configuration(self.addon,Presets(self.addon).get(self.item['tmdb_id']));self.config_due=now+5
-                self.external_intro=None;self.external_outro=None;self.community_intro=[];self.community_outro=[];self.audio_intro=None;self.shared_intro=None;self.shared_outro=None;self.estimated_intro=None
-                if self.timing:
-                    from resources.lib.playback.timing_store import Store,TimingError
-                    from resources.lib.playback import timing_service,timing_rules
-                    try:
-                        store=Store(self.addon)
-                        if self.chapter_key and (not self.observed_duration or abs(self.observed_duration-duration)>5):
-                            store.observe(self.chapter_key,duration);self.observed_duration=duration
-                        timing_service.enqueue(self.addon,self.timing,duration)
-                        rows=store.data(self.timing)[0] if timing_service.enabled(self.addon) else []
-                        from resources.lib.playback.timing_match import assess
-                        pair=assess(rows,duration,mode=timing_rules.policy(self.addon))
-                        from resources.lib.playback import audio_timing, shared_timing
-                        from resources.lib.playback.intro_consensus import community_candidates
-                        digest = audio_timing.file_digest(self.player)
-                        audio_key = audio_timing.confirmation_key(digest, self.item)
-                        if digest != self.shared_request:
-                            shared_timing.request_match(self.addon, digest, self.item)
-                            self.shared_request = digest
-                        shared = shared_timing.matched_timings(self.addon, digest, self.item, duration, token=self.token)
-                        self.shared_intro = shared.get("intro")
-                        self.shared_outro = shared.get("outro")
-                        self.audio_hint_signature = audio_timing.write_search_hint(
-                            self.addon, digest, self.item, duration, rows, self.audio_hint_signature)
-                        self.audio_intro = audio_timing.suggestion(self.addon, digest, self.item, duration)
-                        self.community_intro = community_candidates(rows, duration, timing_rules.policy(self.addon))
-                        self.community_outro = community_candidates(rows, duration, timing_rules.policy(self.addon), 'outro')
-                        if timing_rules.policy(self.addon) == 'Best available':
-                            self.estimated_intro = timing_rules.choose(rows, duration, 'intro')[0]
-                        for kind in ('intro','outro'):
-                            matched=store.confirmed(self.chapter_key,duration,kind) if self.chapter_key else None
-                            if matched is None and kind == 'intro' and audio_key:
-                                matched = store.confirmed(audio_key, duration, kind)
-                            if matched is None and kind == 'outro':matched=shared.get(kind) or pair.get(kind)
-                            if kind=='intro':self.external_intro=matched
-                            else:self.external_outro=matched
-                    except TimingError:pass
+                self.config=self.read_config();self.config_due=now+5
+                self.refresh_shared(duration)
             config=self.config
             if not config['enabled']:
                 self.dismiss();return
@@ -349,16 +349,6 @@ class Controls:
                 next_prompt.clear()
                 self.shown.discard('next')
                 self.dismiss()
-            if self.core and config['next_enabled'] and self.next_lookup is None:
-                self.next_lookup={'done':False,'target':None}
-                threading.Thread(target=self.resolve_next,args=(self.item,self.next_lookup),
-                                 name='MDM-NextEpisode',daemon=True).start()
-            if config['next_enabled']:
-                # Arm natural-end continuation before the credits prompt appears.
-                pending = next_prompt.read()
-                if pending is None:
-                    target = self.next_lookup.get('target') if self.next_lookup else None
-                    next_prompt.offer(self.token, self.item, target)
             if self.dialog:
                 if self.dialog['done']:
                     if self.dialog.get('kind') in ('next','still') and self.dialog.get('choice') is None:
@@ -372,7 +362,6 @@ class Controls:
                              or holder.get('start') is not None and position<holder['start'])
                     active=config['intro_enabled'] if holder.get('kind') in ('intro','mark_intro','rate_intro') else config['next_enabled']
                     if holder.get('kind') in ('intro','mark_intro','rate_intro') and config['intro_mode']=='Off':active=False
-                    if holder.get('online') and holder.get('kind')=='intro' and self.addon.getSetting('episode_timing_lookup')=='false':active=False
                     if expired or outside or not active:
                         if holder['kind'] in ('next','still'):
                             next_prompt.clear()
@@ -383,6 +372,25 @@ class Controls:
                             self.count_down(holder,now,xbmc.getCondVisibility('Player.Paused'))
                         return
             if xbmc.getCondVisibility('Player.Paused') or not xbmc.getCondVisibility('Window.IsActive(fullscreenvideo)'):return
+            self.external_outro=self.shared_outro
+            external_end=self.shared_outro['range'][0] if self.shared_outro else None
+            trigger=next_at(config,[],duration,external_end)
+            if trigger is not None and 'next' not in self.shown and trigger<=position<duration-1:
+                target=self.next_lookup['target'] if self.next_lookup else None
+                if self.core and not target:return
+                automatic=config['next_autoplay'] and target is not None
+                self.next_start = trigger
+                if automatic and config['check_after'] and self.autoplay_count>=config['check_after'] and not self.unattended:
+                    show=self.item.get('tvshowtitle')
+                    title=f'Are you still watching “{show}”?' if show else 'Are you still watching?'
+                    self.prompt('still',title,'Ask again later',self.next,position,duration,
+                                window_start=trigger,target=target)
+                else:
+                    title='S{season:02d}  E{episode:02d}'.format(**target) if target else ''
+                    self.prompt('next',title,'Next Episode',self.next,position,duration,
+                                window_start=trigger,target=target,
+                                countdown=config['countdown'] if automatic else None)
+                return
             if self.feedback_due is not None and now>=self.feedback_due:
                 self.feedback_due=None
                 if self.addon.getSetting('episode_feedback_prompt')=='true':
@@ -391,27 +399,9 @@ class Controls:
                         panel(self.addon,token,'intro')
                     self.prompt('rate_intro','Was the intro timing right?','Rate intro timing',
                                 rate_intro,position,duration);return
-            # Probe only three times after AV start. Old Kodi may lack the method.
-            if self.chapter_attempts<3 and now>=self.chapter_due and (config['prefer_chapters'] or config['intro_mode']=='Chapters' or config['next_mode']=='Chapters'):
-                self.chapters=chapter_marks(read_chapters(),duration);self.chapter_attempts+=1;self.chapter_due=now+10
-                from resources.lib.playback.media_metadata import chapters
-                from resources.lib.playback.episode_policy import INTRO,CREDITS
-                cached=chapter_marks(chapters(self.addon,self.chapter_key,duration),duration)
-                if cached and not any(name in INTRO|CREDITS for _,name in self.chapters):self.chapters=cached
-                if self.chapters:
-                    self.chapter_attempts=3
-                    if self.valid(self.token) and self.chapter_key:
-                        from resources.lib.playback.chapter_facts import Facts
-                        Facts(self.addon).remember(self.chapter_key,True)
-            from resources.lib.playback.intro_consensus import choose
-            from resources.lib.playback.episode_policy import chapter_intro
-            chapter = chapter_intro(self.chapters, duration) if config['prefer_chapters'] or config['intro_mode']=='Chapters' else None
-            timing = choose(duration, chapter, self.external_intro, self.community_intro,
-                            self.audio_intro, self.shared_intro)
-            if timing is None and self.estimated_intro:
-                timing = dict(self.estimated_intro, unverified=True, online=True)
-            external = timing['range'] if timing else None
-            intro = intro_range(config, [] if chapter else self.chapters, duration, external)
+            timing=self.shared_intro
+            external=timing['range'] if timing else None
+            intro=intro_range(config,[],duration,external)
             from resources.lib.playback.timing_ui import playing
             from resources.lib.playback import timing_feedback
             context=playing() if self.timing else None
@@ -441,40 +431,6 @@ class Controls:
                     and 30<=position<=min(240,duration*.4)):
                 self.prompt('mark_intro','No intro timing found','Mark intro',
                             self.mark_intro,position,duration);return
-            from resources.lib.playback.episode_policy import CREDITS
-            chapter_end = None
-            if config['prefer_chapters'] or config['next_mode']=='Chapters':
-                chapter_end = next(((at,duration) for at,name in self.chapters
-                                    if name in CREDITS and duration*.5<=at<=duration-3), None)
-            confirmed_end = self.external_outro if (self.external_outro and
-                self.external_outro.get('provider')=='Your confirmed timing') else None
-            ending = choose(duration, chapter_end, confirmed_end, self.community_outro,
-                            shared=self.shared_outro, kind='outro')
-            self.external_outro = ending or self.external_outro
-            if context and context['token']==self.token and self.external_outro:
-                bounds=self.external_outro['range']
-                timing_feedback.remember(context,dict(self.external_outro,kind='outro',
-                    start=bounds[0],end=bounds[1]),'outro')
-            trusted_outro = ending and ending.get('tier')=='trusted reviewer'
-            external_end=self.external_outro['range'][0] if self.external_outro else None
-            trigger=next_at(config,[] if trusted_outro else self.chapters,duration,external_end)
-            if trigger is not None and config['next_autoplay'] and self.core:
-                trigger=min(duration-2,max(trigger,duration*.9))
-            if trigger is not None and 'next' not in self.shown and trigger<=position<duration-1:
-                target=self.next_lookup['target'] if self.next_lookup else None
-                if self.core and not target:return
-                automatic=config['next_autoplay'] and target is not None
-                self.next_start = trigger
-                if automatic and config['check_after'] and self.autoplay_count>=config['check_after'] and not self.unattended:
-                    show=self.item.get('tvshowtitle')
-                    title=f'Are you still watching “{show}”?' if show else 'Are you still watching?'
-                    self.prompt('still',title,'Ask again later',self.next,position,duration,
-                                window_start=trigger,target=target)
-                else:
-                    title='S{season:02d}  E{episode:02d}'.format(**target) if target else ''
-                    self.prompt('next',title,'Next Episode',self.next,position,duration,
-                                window_start=trigger,target=target,
-                                countdown=config['countdown'] if automatic else None)
         except (EpisodeError,RuntimeError):
             # Episode assistance must never stop playback or the progress observer.
             self.dismiss()

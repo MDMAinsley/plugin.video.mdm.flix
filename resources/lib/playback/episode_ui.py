@@ -29,7 +29,7 @@ def setup(addon,core,params):
         row=row or dict(enabled=configuration(addon)['enabled'],intro_mode='Chapters',start=0,end=0)
         selection=xbmcgui.Dialog().select(title+' · Episode controls',[
             'Turn prompts off for this show' if row['enabled'] else 'Turn prompts on for this show',
-            'Use chapters (saved range as fallback)', 'Set / replace saved intro range…',
+            'Use MDM timings (saved range as fallback)', 'Set / replace saved intro range…',
             'Use saved range for every episode', 'Turn Skip Intro off for this show',
             'Remove preset / follow new-show setting'])
         if selection<0:return
