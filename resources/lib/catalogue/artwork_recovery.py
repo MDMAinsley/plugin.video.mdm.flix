@@ -12,7 +12,7 @@ from resources.lib import device_policy
 from resources.lib.home_rows import invalidate
 
 
-SLOTS = ('continue', 'next', 'my_list', 'progress', 'movie', 'tv')
+SLOTS = ('continue', 'next', 'my_list', 'progress', 'movie', 'tv', 'christmas')
 PROPERTY = 'mdm_artwork_requests_'
 NEXT_PROPERTY = 'mdm_next_episode_requests'
 IMAGE = re.compile(r'https://image\.tmdb\.org/t/p/[A-Za-z0-9_-]+(/[A-Za-z0-9._-]{1,200})')

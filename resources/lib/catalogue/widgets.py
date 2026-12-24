@@ -61,7 +61,7 @@ def show(nav, addon, core, params):
     if row == 'my_list':
         return show_home_list(nav, addon, core)
 
-    media = params.get("media_type", "movie")
+    media = "movie" if row == "christmas" else params.get("media_type", "movie")
     if media not in ("movie", "tv"):
         nav.end()
         return
@@ -71,7 +71,7 @@ def show(nav, addon, core, params):
         return
     pending=[]
     try:
-        data = client.listing(media, "trending", 1)
+        data = client.listing(media, "christmas" if row == "christmas" else "trending", 1)
         count = 0
         # Limit raw processing as well as rendered entries, even if a fixture/API
         # returns an unexpectedly huge page. The TMDB request uses Core's cache.
@@ -95,5 +95,5 @@ def show(nav, addon, core, params):
                 break
     except CatalogueError:
         pass  # Empty row; home settings/navigation remains available, no modal.
-    request(media,pending)
+    request("christmas" if row == "christmas" else media,pending)
     nav.end("movies" if media == "movie" else "tvshows")

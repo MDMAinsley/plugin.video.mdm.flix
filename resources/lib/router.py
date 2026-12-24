@@ -279,7 +279,7 @@ class Router:
         elif action in (ACTION_MOVIES_TRENDING, ACTION_MOVIES_POPULAR,
                         ACTION_SEARCH_MOVIES, ACTION_TV_TRENDING,
                         ACTION_TV_POPULAR, ACTION_SEARCH_TV,
-                        "search_all", "tv_seasons", "tv_episodes", "catalogue_details", "catalogue_info"):
+                        "movies_christmas", "search_all", "tv_seasons", "tv_episodes", "catalogue_details", "catalogue_info"):
             from resources.lib.catalogue.browse import show
             params = dict(self.params)
             if action == "catalogue_info":

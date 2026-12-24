@@ -1,3 +1,6 @@
+0.17.40
+- Christmas films catalogue, home shortcut and artwork row with normal title actions and progress syncing.
+
 0.17.39
 - Optional lower-quality fallback preserves preferred quality and size order.
 - Retry lower quality tiers after preferred sources fail within the shared resolution budget.

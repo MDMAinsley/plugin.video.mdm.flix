@@ -7,6 +7,7 @@ from resources.lib.constants import (
 
 
 def show(nav):
+    nav.add_folder("Christmas films", "movies_christmas")
     nav.add_folder("Movies", ACTION_MOVIES)
     nav.add_folder("TV Shows", ACTION_TVSHOWS)
     nav.add_folder("Search", ACTION_SEARCH, params={"input": 1})

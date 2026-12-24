@@ -10,6 +10,7 @@ from resources.lib.metadata.infolabels import build_video_info
 LIST_ROUTES = {
     "movies_trending": ("movie", "trending"),
     "movies_popular": ("movie", "popular"),
+    "movies_christmas": ("movie", "christmas"),
     "search_movies": ("movie", "search"),
     "tv_trending": ("tv", "trending"),
     "tv_popular": ("tv", "popular"),
