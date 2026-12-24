@@ -36,6 +36,9 @@ def add_title(nav, addon, label, media, identifier, artwork=None, info=None,
     context.extend(extra_context or [])
     common = dict(params=params, artwork=artwork, info=info, context_menu=context)
     if properties:
+        properties = dict(properties)
+        if 'mdm_home_title_text' in properties:
+            properties['mdm_home_title_fallback'] = '' if (artwork or {}).get('clearlogo') else properties['mdm_home_title_text']
         common['properties'] = properties
     if media == "tv" and not is_episode:
         nav.add_folder(label, "tv_seasons", **common)

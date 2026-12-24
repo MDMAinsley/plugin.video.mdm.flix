@@ -43,6 +43,8 @@ def enrich(addon, core, media, identifier, images):
             result['thumb'] = result['thumb'] or cached.get('thumb', '')
         except CatalogueError:
             pass
+    logo = core.cache.get_cache(f'plugin.video.mdm.flix:logo:v2:{media}:{identifier}') if core is not None else None
+    result['clearlogo'] = resized(logo.get('url'), 'w500') if isinstance(logo, dict) else ''
     result['thumb'] = result['thumb'] or result['poster']
     result['icon'] = result['poster'] or 'DefaultVideo.png'
     missing = not result['poster'] or not light and not result['fanart']
@@ -97,6 +99,8 @@ class Worker:
         self.addon, self.core = addon, core
         self.due = {}
         self.next_due = {}
+        from resources.lib.catalogue.title_logos import TitleLogos
+        self.logos = TitleLogos(addon, core)
 
     def warm_next(self):
         from resources.lib.playback.episode_ui import following
@@ -120,6 +124,7 @@ class Worker:
             xbmc.executebuiltin('Container.Refresh')
 
     def tick(self):
+        self.logos.tick()
         now = time.monotonic()
         titles = pending()
         self.due = {identity: due for identity, due in self.due.items() if identity in titles}

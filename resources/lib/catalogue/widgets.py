@@ -1,5 +1,6 @@
 """Quiet, bounded home rows. No playback/provider calls or pagination."""
 from urllib.parse import urlencode
+from resources.lib.catalogue.home_presentation import presentation
 from resources.lib.catalogue.tmdb import TMDB, CatalogueError, number
 from resources.lib.catalogue.browse import info, artwork
 from resources.lib.catalogue.artwork_recovery import enrich, request
@@ -23,8 +24,17 @@ def show_continue(nav, addon, core, row_kind='resume'):
             for row in continued(Viewing(addon), addon, core, limit=ROW_LIMIT,row_kind=row_kind,pending=next_pending):
                 item = row['item']
                 label = continuation_label(row).removesuffix(' · Next episode') if row_kind=='next' else continuation_label(row)
-                play_entry(nav, addon, label, item, 'resume', properties=title_link(**identity_params(item)),
-                           **title_metadata(addon, core, item, row, cache_only=True,pending=pending))
+                metadata = title_metadata(addon, core, item, row, cache_only=True, pending=pending)
+                details = dict(metadata.get('info') or {})
+                details.update(title=item['title'], duration=row.get('duration', 0))
+                if item['media_type'] == 'episode':
+                    details.update(tvshowtitle=item.get('tvshowtitle', ''), season=item['season'], episode=item['episode'])
+                if row.get('position', 0) > 0 and row.get('duration', 0) > 0:
+                    details['resume_point'] = (row['position'], row['duration'])
+                metadata['info'] = details
+                properties = dict(title_link(**identity_params(item)), **presentation(item, row))
+                properties['mdm_home_title_fallback'] = '' if metadata.get('artwork', {}).get('clearlogo') else properties['mdm_home_title_text']
+                play_entry(nav, addon, label, item, 'resume', properties=properties, **metadata)
         except ProgressError:
             pass
     request('next' if row_kind=='next' else 'continue',pending)
@@ -44,7 +54,7 @@ def show_home_list(nav, addon, core):
         library = Library(addon)
         for row in library.rows(library.home_list()['id'], limit=ROW_LIMIT):
             add_title(nav, addon, row['title'], row['media'], row['tmdb_id'],
-                      properties=title_link(media_type=row['media'], tmdb_id=row['tmdb_id']),
+                      properties=dict(title_link(media_type=row['media'], tmdb_id=row['tmdb_id']), mdm_home_title_text=row['title']),
                       **card_metadata(row, addon, core, pending))
     except (LibraryError, CatalogueError):
         pass
@@ -89,7 +99,7 @@ def show(nav, addon, core, params):
             from resources.lib.catalogue.cards import add_title
             add_title(nav, addon, metadata["title"], media, identifier,
                       artwork=images, info=metadata,
-                      properties=title_link(media_type=media, tmdb_id=identifier))
+                      properties=dict(title_link(media_type=media, tmdb_id=identifier), mdm_home_title_text=metadata["title"], mdm_home_subtitle=str(metadata.get("year") or "")))
             count += 1
             if count == ROW_LIMIT:
                 break
