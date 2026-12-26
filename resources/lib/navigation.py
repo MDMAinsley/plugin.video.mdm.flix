@@ -11,6 +11,15 @@ class Navigator:
     def __init__(self, handle, base_url):
         self.handle = handle
         self.base_url = base_url
+        self.home_rank = 0
+
+    def home_order(self, item, properties):
+        if properties and properties.get('mdm_home_title'):
+            # Kodi's programcount sort keeps our provider order without its
+            # automatic all-widget invalidation on every Play/Resume/Stop.
+            # Actual progress/list changes already revise the widget URLs.
+            self.home_rank += 1
+            item.setInfo('video', {'count': str(self.home_rank)})
 
     def build_url(self, **params):
         return f"{self.base_url}?{urlencode(params)}"
@@ -21,6 +30,7 @@ class Navigator:
 
         url = self.build_url(**params)
         item = create_folder_item(label, artwork=artwork, info=info)
+        self.home_order(item, properties)
         for key, value in (properties or {}).items():
             item.setProperty(key, value)
         if context_menu:
@@ -39,6 +49,7 @@ class Navigator:
 
         url = self.build_url(**params)
         item = create_playable_item(label, artwork=artwork, info=info)
+        self.home_order(item, properties)
         for key, value in (properties or {}).items():
             item.setProperty(key, value)
         if context_menu:
@@ -56,6 +67,7 @@ class Navigator:
         params["action"] = action
         url = self.build_url(**params)
         item = create_folder_item(label, artwork=artwork, info=info)
+        self.home_order(item, properties)
         for key, value in (properties or {}).items():
             item.setProperty(key, value)
         if context_menu:
