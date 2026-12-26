@@ -110,6 +110,11 @@ class Router:
             play_next(self.addon,self.core,self.params)
             return
 
+        elif action == 'trailer_setup':
+            from resources.lib.catalogue.youtube_setup import offer
+            offer(self.addon, automatic=self.params.get('automatic') == '1')
+            return
+
         elif action == 'trailer_play':
             from resources.lib.catalogue.trailers import show
             show(nav, self.addon, self.core, self.params)

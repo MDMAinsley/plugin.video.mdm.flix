@@ -30,6 +30,7 @@ with patch.dict(sys.modules,mods):
 class TrailerSessions(unittest.TestCase):
  def setUp(self):
   window.props.clear();player.__init__();opens.clear();xbmc.executebuiltin.reset_mock();xbmc.getCondVisibility.return_value=False;gui.getCurrentWindowDialogId.return_value=9999
+  self.approval=patch.object(trailers,'youtube_state',return_value=True);self.approval.start();self.addCleanup(self.approval.stop)
   self.context=patch.object(trailers,'view_context',return_value=[10000,'fixture']);self.context.start()
   self.clock=patch.object(trailers.time,'monotonic',return_value=100);self.now=self.clock.start();self.play=trailers.TrailerPlayback()
  def tearDown(self):self.clock.stop();self.context.stop()
@@ -72,9 +73,18 @@ class TrailerSessions(unittest.TestCase):
  def test_trailer_metadata_requests_bypass_only_the_old_video_listing(self):
   client.language='en-GB';client.request.return_value={'id':1,'results':[dict(site='YouTube',type='Trailer',official=True,key='abcdefghijk',iso_639_1='en')]}
   trailers.find(None,None,'movie',1);self.assertTrue(client.request.call_args.kwargs['refresh'])
+ def test_unverified_build_cannot_open_an_explicit_queued_trailer(self):
+  with patch.object(trailers,'youtube_state',return_value=False):self.open()
+  self.assertEqual(opens,[]);self.assertFalse(self.play.path);self.assertEqual(player.stops,0)
+  self.assertFalse(window.getProperty(trailers.PLAY_REQUEST))
 class PreviewRecovery(unittest.TestCase):
  def setUp(self):
+  self.approval=patch.object(trailers,'youtube_state',return_value=True);self.approval.start();self.addCleanup(self.approval.stop)
   window.props.clear();player.__init__();self.p=preview.HomePreview(None,object());self.p.focus=(13000,'old','movie',1);self.p.focused_title=lambda:self.p.focus;self.p.start=Mock()
+ def test_version_change_before_preview_start_cannot_mute_or_open_playback(self):
+  with patch.object(trailers,'youtube_state',return_value=False), patch.object(preview,'rpc') as audio:
+   preview.HomePreview.start(self.p,{'key':'abcdefghijk'},100)
+  audio.assert_not_called();self.assertIsNone(self.p.path)
  def test_stale_lookup_cannot_clear_the_current_loading_job(self):
   p=self.p;p.generation=2;p.loading=True;p.loading_generation=2;p.lookup_deadline=1000;p.attempted=True;p.results.put((1,{'key':'abcdefghijk'}))
   with patch.object(preview,'monotonic',return_value=100):p.tick()

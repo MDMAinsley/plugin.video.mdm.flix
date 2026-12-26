@@ -60,6 +60,8 @@
     <setting id="device_search_timeout" type="integer" label="Search budget (10-120 seconds)" default="45" />
     <setting id="device_request_timeout" type="integer" label="Request timeout (10-60 seconds)" default="15" />
     <setting id="device_artwork" type="select" label="Catalogue artwork" default="Standard" values="Standard|Light" />
+    <setting type="action" label="Set up or check trailer playback" action="RunPlugin(plugin://plugin.video.mdm.flix/?action=trailer_setup)" />
+    <setting id="youtube_trailer_setup_offered" type="text" label="Trailer setup offer state" default="" visible="false" />
     <setting id="device_home_previews" type="bool" label="Muted trailer previews in opened titles" default="true" />
     <setting id="device_voice_search" type="bool" label="Voice search with the Android keyboard" default="false" visible="System.Platform.Android" />
     <setting type="action" label="Install or update MDM Flix Search helper" visible="System.Platform.Android" action="RunPlugin(plugin://plugin.video.mdm.flix/?action=voice_search_setup)" />

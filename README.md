@@ -183,3 +183,19 @@ MDM Skin 0.4.2 keeps artwork visible and hides busy/progress circles only while 
 Browsing or hovering Home cards never starts a trailer. Open a film/show to get its five-second muted preview, subject to the existing device/mode preference. The renamed preview setting retains its stored value. Manual Watch Trailer remains available.
 
 A passive themed Trailer loading... notice replaces the rings while Kodi resolves a trailer. It adds no window, focus target or input lock and disappears with the owned loading state. Press UP explicitly unmutes Kodi when promoting a preview, including if Kodi was already muted before the preview. Dismissing an unpromoted preview continues to preserve the previous mute state. No volume level is changed.
+
+## Bundled trailer playback
+
+Flix requires YouTube (MDM Patched) 7.4.4a+mdm.2. Kodi installs the dependency
+alongside Flix. One basic setup offer appears on an idle MDM Home or Flix menu;
+existing configured users are left alone. Setup changes only playback options,
+leaving account keys and sign-in data intact. Automatic previews still require
+Full mode. Manual setup is in Device tuning or MDM Conf.
+
+Both manual trailers and previews reject unverified YouTube builds, including
+newer versions from another repository. Only add a build to the explicit
+approval set after testing it. A rejected build is left installed; the setup
+action opens the MDM repository so the user can choose the tested build.
+
+The setup check confirms local configuration, not online availability. It does
+not sign into Google or request/replace user account credentials.

@@ -193,6 +193,8 @@ def run(addon):
     preview = HomePreview(addon,core)
     from resources.lib.catalogue.voice_setup import WatchSetting
     voice_setup = WatchSetting(addon)
+    from resources.lib.catalogue.youtube_setup import WatchSetup
+    youtube_setup = WatchSetup(addon)
     next_observation = time.monotonic()
     try:
         while not monitor.waitForAbort(0.25):
@@ -202,6 +204,7 @@ def run(addon):
                 observer.tick();controls.tick()
                 trailer_playback.tick(preview)
                 voice_setup.tick()
+                youtube_setup.tick()
                 next_observation = now + 1
     finally:
         try:

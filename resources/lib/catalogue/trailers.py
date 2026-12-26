@@ -54,33 +54,14 @@ def find(addon, core, media, identifier, cancelled=lambda: False):
 
 
 def youtube_state():
-    try:
-        response = json.loads(xbmc.executeJSONRPC(json.dumps(dict(
-            jsonrpc='2.0', id=1, method='Addons.GetAddonDetails',
-            params={'addonid': YOUTUBE, 'properties': ['enabled']}))))
-        return response['result']['addon']['enabled']
-    except (ValueError, KeyError, TypeError):
-        return None
+    from resources.lib.catalogue.youtube_setup import check
+    state = check()
+    return None if not state['installed'] else state['code'] == 'ready'
 
 
 def ready():
-    state = youtube_state()
-    if state is True:
-        return True
-    dialog = xbmcgui.Dialog()
-    if state is False:
-        if not dialog.yesno('Watch Trailer', 'Enable the YouTube add-on to play trailers?',
-                            yeslabel='Enable YouTube', nolabel='Later'):
-            return False
-        xbmc.executeJSONRPC(json.dumps(dict(jsonrpc='2.0', id=1, method='Addons.SetAddonEnabled',
-                                            params={'addonid': YOUTUBE, 'enabled': True})))
-    else:
-        if not dialog.yesno('Watch Trailer', 'Trailers play through Kodi’s YouTube add-on. Install it now?',
-                            yeslabel='Install YouTube', nolabel='Later'):
-            return False
-        xbmc.executebuiltin('InstallAddon(plugin.video.youtube)', True)
-    dialog.ok('Watch Trailer', 'Once YouTube is ready, choose Watch Trailer again.')
-    return False
+    from resources.lib.catalogue.youtube_setup import ensure_ready
+    return ensure_ready()
 
 
 def video_url(key, **params):
@@ -133,6 +114,7 @@ def show(nav, addon, core, params):
     window.clearProperty(PLAY_REQUEST)
     context = view_context()
     dialog = xbmcgui.Dialog()
+    if not ready():return
     try:
         item = title_identity(params)
         media = 'movie' if item['media_type'] == 'movie' else 'tv'
@@ -143,7 +125,7 @@ def show(nav, addon, core, params):
         if video is None:
             dialog.notification('Watch Trailer', 'No official trailer is listed for this title.')
             return
-        if not ready() or context != view_context():
+        if context != view_context():
             return
     except (CatalogueError, ProgressError):
         dialog.notification('Watch Trailer', 'The trailer listing could not be loaded.')
@@ -209,6 +191,8 @@ class TrailerPlayback:
             token, key, expires = request['id'], request['key'], request['expires']
             if not isinstance(token,str) or not isinstance(key,str) or not REQUEST_ID.fullmatch(token) or not VIDEO_KEY.fullmatch(key):
                 return
+            if youtube_state() is not True:
+                self.finished.append(token);self.drop_request(token);return
             if token in self.finished:
                 self.drop_request(token);return
             if time.monotonic() >= expires or request['context'] != view_context():

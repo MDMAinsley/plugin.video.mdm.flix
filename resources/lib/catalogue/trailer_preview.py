@@ -107,6 +107,7 @@ class HomePreview:
         return True
 
     def start(self, video, now):
+        if trailers.youtube_state() is not True:return
         if self.player.isPlaying():
             return
         audio = rpc('Application.GetProperties', properties=['muted'])
