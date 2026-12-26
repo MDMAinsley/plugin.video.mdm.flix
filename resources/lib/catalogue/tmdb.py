@@ -48,7 +48,7 @@ class TMDB:
         return (isinstance(data, dict) and data.get("success") is not False and
                 (isinstance(data.get(field), list) if field else type(data.get("id")) is int and data["id"] > 0))
 
-    def request(self, endpoint, params=None, field=None, ttl=600):
+    def request(self, endpoint, params=None, field=None, ttl=600, *, refresh=False):
         if not self.configured:
             raise CatalogueError("Enter your TMDB read token or API key in MDM Flix Settings → TMDB, then reopen this page.")
         if self.core is None:
@@ -63,7 +63,7 @@ class TMDB:
             cached = self.core.cache.get_cache(cache_key)
         except Exception:
             cached = None
-        if self.valid(cached, field):
+        if not refresh and self.valid(cached, field):
             return cached
         if self.cache_only:
             raise CatalogueError('This catalogue page is not cached.')

@@ -207,6 +207,7 @@ def run(addon):
         try:
             try:
                 preview.close()
+                trailer_playback.close()
             finally:
                 try:
                     observer.finish()

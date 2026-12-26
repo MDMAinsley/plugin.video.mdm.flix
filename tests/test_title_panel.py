@@ -22,7 +22,7 @@ mods={'xbmc':xbmc,'xbmcgui':gui,'resources.lib.catalogue.tmdb':types.SimpleNames
  'resources.lib.playback.progress_ui':types.SimpleNamespace(continued=Mock(return_value=[]),identity_params=lambda item:dict(item)),
  'resources.lib.playback.viewing':types.SimpleNamespace(Viewing=Mock()),'resources.lib.playback.progress':types.SimpleNamespace(ProgressError=ProgressError),
  'resources.lib.mdblist_client':types.SimpleNamespace(MDBError=MDBError),
- 'resources.lib.catalogue.trailers':types.SimpleNamespace(HOME_RAILS=(5100,),BUSY='busy',pending_request=lambda _:False)}
+ 'resources.lib.catalogue.trailers':types.SimpleNamespace(HOME_RAILS=(5100,),BUSY='busy',pending_request=lambda _:False,mark_loading=lambda w,t:w.setProperty('mdm_trailer_loading',t),clear_loading=lambda w,t:w.clearProperty('mdm_trailer_loading'),cancel_loading=lambda w,t:w.clearProperty('mdm_trailer_loading'))}
 with patch.dict(sys.modules,mods):
  def load(name,path):
   spec=importlib.util.spec_from_file_location(name,ROOT/path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m

@@ -44,7 +44,7 @@ def find(addon, core, media, identifier, cancelled=lambda: False):
     for language in languages:
         if cancelled():
             return None
-        data = client.request(f'{media}/{identifier}/videos', {'language': language}, field='results', ttl=3600)
+        data = client.request(f'{media}/{identifier}/videos', {'language': language}, field='results', ttl=3600, refresh=True)
         rows = candidates(data, identifier, client.language)
         if cancelled():
             return None
@@ -84,7 +84,28 @@ def ready():
 
 
 def video_url(key, **params):
-    return 'plugin://plugin.video.youtube/play/?' + urlencode(dict(video_id=key, incognito='true', **params))
+    return 'plugin://plugin.video.youtube/play/?' + urlencode(dict(video_id=key, incognito='true', resume='false', mdm_request=uuid4().hex, **params))
+
+
+LOADING = 'mdm_trailer_loading'
+
+def mark_loading(window, token):
+    window.setProperty(LOADING, token)
+
+
+def clear_loading(window, token):
+    if token and window.getProperty(LOADING) == token:
+        window.clearProperty(LOADING)
+
+
+def cancel_loading(window, token):
+    # Close only the player-busy dialog owned by this expired attempt, never
+    # an account prompt, error, source selector or unrelated feature playback.
+    if token and window.getProperty(LOADING) == token:
+        dialog = xbmcgui.getCurrentWindowDialogId()
+        if dialog in (10138, 10160):
+            xbmc.executebuiltin('Dialog.Close({},true)'.format(dialog))
+        clear_loading(window, token)
 
 
 def view_context():
@@ -108,6 +129,8 @@ def show(nav, addon, core, params):
     from resources.lib.playback.progress_ui import title_identity
     from resources.lib.playback.progress import ProgressError
 
+    window=xbmcgui.Window(10000)
+    window.clearProperty(PLAY_REQUEST)
     context = view_context()
     dialog = xbmcgui.Dialog()
     try:
@@ -132,40 +155,96 @@ def show(nav, addon, core, params):
 
 
 class TrailerPlayback:
-    """Start an explicit request after the originating window settles."""
+    """A fresh, bounded native-player session for each explicit trailer request."""
 
     def __init__(self):
         self.window = xbmcgui.Window(10000)
+        self.player = xbmc.Player()
         self.finished = deque(maxlen=32)
         self.pending = None
         self.settled = False
+        self.path = self.session = None
+        self.started = False
+        self.deadline = 0
+        self.window.clearProperty(LOADING)
+
+    def owns_playback(self):
+        if not self.path or not self.player.isPlayingVideo():
+            return False
+        try:
+            item=self.player.getPlayingItem()
+            return (item.getProperty('original_listitem_url') or item.getPath()) == self.path
+        except RuntimeError:
+            return False
+
+    def release(self):
+        clear_loading(self.window,self.session)
+        self.path=self.session=None
+        self.started=False
+        self.deadline=0
+
+    def drop_request(self, token):
+        try:
+            if json.loads(self.window.getProperty(PLAY_REQUEST))['id']==token:
+                self.window.clearProperty(PLAY_REQUEST)
+        except (ValueError,KeyError,TypeError):
+            pass
+
+    def maintain(self):
+        if not self.path:return
+        if self.owns_playback():
+            try:self.started=self.started or self.player.getTime()>0
+            except RuntimeError:pass
+            if self.started:clear_loading(self.window,self.session)
+        elif self.started:
+            self.release()
+        if self.path and time.monotonic()>=self.deadline and not self.started:
+            cancel_loading(self.window,self.session)
+            self.release()
 
     def tick(self, preview=None):
+        self.maintain()
         try:
             request = json.loads(self.window.getProperty(PLAY_REQUEST))
             token, key, expires = request['id'], request['key'], request['expires']
-            if not REQUEST_ID.fullmatch(token) or not VIDEO_KEY.fullmatch(key):
+            if not isinstance(token,str) or not isinstance(key,str) or not REQUEST_ID.fullmatch(token) or not VIDEO_KEY.fullmatch(key):
                 return
             if token in self.finished:
-                return
+                self.drop_request(token);return
             if time.monotonic() >= expires or request['context'] != view_context():
-                self.finished.append(token)
-                return
+                self.finished.append(token);self.drop_request(token);return
             if self.pending != token:
                 self.pending, self.settled = token, False
+                if self.path:
+                    if self.owns_playback():
+                        self.player.stop()
+                    else:
+                        cancel_loading(self.window,self.session)
+                    self.release()
+                    return
             if xbmc.getCondVisibility(BUSY):
-                self.settled = False
-                return
+                self.settled = False;return
             if not self.settled:
-                self.settled = True
-                return
+                self.settled = True;return
             if preview is not None and not preview.interrupt():
                 return
-            self.finished.append(token)
-            if xbmc.getCondVisibility('Player.HasMedia'):
-                xbmcgui.Dialog().notification('Watch Trailer', 'Stop the current video before playing a trailer.')
+            # HasMedia may retain the previous item after EOF. Only a player
+            # actually running media prevents this new request from opening.
+            if self.player.isPlaying():
+                self.finished.append(token);self.drop_request(token)
+                xbmcgui.Dialog().notification('Watch Trailer','Stop the current video before playing a trailer.')
                 return
-            xbmc.executeJSONRPC(json.dumps(dict(jsonrpc='2.0', id=1, method='Player.Open',
-                                               params=dict(item=dict(file=video_url(key)), options=dict(resume=False)))))
-        except (ValueError, TypeError, KeyError, RuntimeError):
+            self.finished.append(token);self.drop_request(token)
+            self.session=token
+            self.path=video_url(key)
+            self.started=False;self.deadline=time.monotonic()+20
+            mark_loading(self.window,token)
+            response=json.loads(xbmc.executeJSONRPC(json.dumps(dict(jsonrpc='2.0',id=1,method='Player.Open',
+                           params=dict(item=dict(file=self.path),options=dict(resume=False))))))
+            if 'error' in response:self.release()
+        except (ValueError,TypeError,KeyError,RuntimeError):
             return
+
+    def close(self):
+        cancel_loading(self.window,self.session)
+        self.release()

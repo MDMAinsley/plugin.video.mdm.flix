@@ -2,7 +2,7 @@
 import json
 from collections import deque
 from queue import Empty, SimpleQueue
-from threading import Thread
+from threading import Thread, BoundedSemaphore
 from time import monotonic
 from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
@@ -50,6 +50,9 @@ class HomePreview:
         self.generation = 0
         self.attempted = False
         self.loading = False
+        self.loading_generation = None
+        self.lookup_deadline = 0
+        self.lookup_slots = BoundedSemaphore(2)
         self.results = SimpleQueue()
         self.token = None
         self.path = None
@@ -102,8 +105,10 @@ class HomePreview:
         return None
 
     def load(self, focus):
+        if not self.lookup_slots.acquire(blocking=False):return False
         self.loading = True
-        generation = self.generation
+        generation = self.loading_generation = self.generation
+        self.lookup_deadline = monotonic() + START_TIMEOUT
         def lookup():
             video = None
             try:
@@ -113,8 +118,10 @@ class HomePreview:
             except (trailers.CatalogueError, RuntimeError):
                 pass
             finally:
+                self.lookup_slots.release()
                 self.results.put((generation, video))
         Thread(target=lookup, name='MDM Home trailer lookup', daemon=True).start()
+        return True
 
     def start(self, video, now):
         if self.player.isPlaying():
@@ -132,6 +139,7 @@ class HomePreview:
         try:
             item = xbmcgui.ListItem(label='Trailer preview', path=self.path)
             item.setProperty('mdm.flix.preview', self.token)
+            trailers.mark_loading(self.window,self.token)
             self.player.play(self.path, item, windowed=True)
         except RuntimeError:
             self.release()
@@ -160,6 +168,7 @@ class HomePreview:
             return False
 
     def release(self):
+        trailers.clear_loading(self.window,self.token)
         self.window.clearProperty(ACTIVE)
         self.window.clearProperty(FULLSCREEN)
         self.token = self.path = None
@@ -179,7 +188,11 @@ class HomePreview:
             xbmc.executebuiltin('PlayerControl(Stop)')
             self.release()
             return False
-        if self.started or self.playback_has_started() or monotonic() >= self.deadline:
+        if self.started:
+            self.release()
+            return True
+        if self.playback_has_started() or monotonic() >= self.deadline:
+            trailers.cancel_loading(self.window,self.token)
             self.cancelled_paths.append(self.path)
             self.release()
             return True
@@ -190,7 +203,9 @@ class HomePreview:
             xbmc.executebuiltin('Action(FullScreen)',True);self.release();self.focus=None;return
         cancel=self.window.getProperty('mdm_preview_cancel')
         if cancel and self.window.getProperty('mdm_preview_cancelled')!=cancel:
-            if self.cancel_request!=cancel:self.cancel_request=cancel;self.generation+=1
+            if self.cancel_request!=cancel:
+                self.cancel_request=cancel;self.generation+=1
+                self.loading=False;self.loading_generation=None
             self.interrupt()
             if not self.path:self.window.setProperty('mdm_preview_cancelled',cancel)
             return
@@ -202,6 +217,8 @@ class HomePreview:
             if not same_title:
                 self.generation += 1
                 self.attempted = False
+                self.loading = False
+                self.loading_generation = None
                 self.interrupt()
 
         if self.path:
@@ -218,26 +235,30 @@ class HomePreview:
                     xbmc.executebuiltin('Action(FullScreen)', True)
                     self.release()
                 else:
+                    trailers.clear_loading(self.window,self.token)
                     self.window.setProperty(ACTIVE, self.token)
             elif self.started or self.playback_has_started() or now >= self.deadline:
                 self.interrupt()
         elif self.player.isPlayingVideo() and self.playing_path() in self.cancelled_paths:
             xbmc.executebuiltin('PlayerControl(Stop)')
 
-        try:
-            generation, video = self.results.get_nowait()
-        except Empty:
-            pass
-        else:
+        if self.loading and now >= self.lookup_deadline:
+            self.generation += 1
             self.loading = False
+            self.loading_generation = None
+        while True:
+            try:generation, video = self.results.get_nowait()
+            except Empty:break
+            if generation != self.loading_generation:continue
+            self.loading = False
+            self.loading_generation = None
             if (generation == self.generation and video and focus and not self.path
                     and not self.player.isPlaying() and not trailers.pending_request(self.window)):
                 self.start(video, now)
         if (focus and not self.path and not self.loading and not self.attempted
                 and now - self.focus_since >= DELAY and not self.player.isPlaying()
                 and not trailers.pending_request(self.window)):
-            self.attempted = True
-            self.load(focus)
+            self.attempted = self.load(focus) is not False
 
     def close(self):
         self.window.clearProperty('mdm_preview_service')

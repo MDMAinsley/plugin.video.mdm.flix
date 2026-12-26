@@ -169,3 +169,10 @@ On preview-enabled devices, the panel keeps a running preview of the same title 
 When MDBList viewing sync is enabled, My List uses the account's Watchlist and ratings use MDBList's rating API. Like means 10/10; selecting Liked clears that rating. A separate Rate button offers the full scale. Changes are saved to an account-scoped durable queue and shown immediately, then read back from MDBList before being marked complete. Failed or unconfirmed changes remain queued; rate limits delay retries. Background snapshots refresh every five minutes and the Home refresh action requests a new pull. Existing local lists are never silently uploaded. With sync off, title actions use the local My List and ratings.
 
 Fire TV acceptance: check the expanded panel, both Play choices, five-second preview and UP promotion. Add/remove a Watchlist title and rate it, then refresh on a second connected device to confirm the live account round trip.
+
+
+### Trailer replay and quiet loading (0.17.43)
+
+Each explicit trailer and automatic preview uses a fresh non-resuming playback URL and refreshes the official TMDB trailer listing. Finished player items no longer count as active playback. Previous request/loading state is discarded without deleting YouTube account data or unrelated caches. Preview lookups are generation-scoped, bounded and ignored after cancellation or timeout; late results cannot clear or start a newer attempt.
+
+MDM Skin 0.4.2 keeps artwork visible and hides busy/progress circles only while an MDM trailer is resolving. The quiet-loading marker clears when video actually starts, ends, fails, is cancelled or times out. Setup/error dialogs and ordinary feature/update loading remain visible. Slow or failed loads return to artwork rather than holding a spinner indefinitely.
