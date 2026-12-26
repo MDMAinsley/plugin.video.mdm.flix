@@ -124,7 +124,8 @@ def show(nav, addon, core, params):
         def onAction(self, action):
             if action.getId() in (9,10,92):self.close()
             elif action.getId()==3 and self.getFocusId() in (101,102,104) and home.getProperty('mdm_preview_active'):
-                home.setProperty('mdm_preview_fullscreen',home.getProperty('mdm_preview_active'));self.choice='promoted';self.close()
+                from resources.lib.catalogue.trailer_preview import request_fullscreen
+                request_fullscreen();self.choice='promoted';self.close()
     dialog=Panel('MDMTitlePanel.xml',str(Path(__file__).resolve().parents[2]),'Default','1080i')
     home.setProperty('mdm_title_from_home','true' if xbmcgui.getCurrentWindowId()==10000 and home.getProperty('mdm_home_mode')=='Full' else 'false')
     try:dialog.doModal()

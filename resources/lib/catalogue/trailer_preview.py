@@ -4,7 +4,6 @@ from collections import deque
 from queue import Empty, SimpleQueue
 from threading import Thread, BoundedSemaphore
 from time import monotonic
-from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
 import xbmc
@@ -26,6 +25,9 @@ def request_fullscreen():
     window = xbmcgui.Window(10000)
     token = window.getProperty(ACTIVE)
     if token:
+        # Enable sound at the user action, before closing the panel changes
+        # Kodi's window/player metadata during the fullscreen transition.
+        rpc('Application.SetMute', mute=False)
         window.setProperty(FULLSCREEN, token)
 
 
@@ -67,41 +69,22 @@ class HomePreview:
         self.cancel_request=None
 
     def focused_title(self):
-        if self.core is not None and self.window.getProperty(ENABLED)=='true' and self.addon.getSetting('device_home_previews')!='false':
-            try:
-                panel=json.loads(self.window.getProperty('mdm_title_preview'))
-                dialog=xbmcgui.getCurrentWindowDialogId()
-                if self.path and dialog in PLAYER_BUSY_DIALOGS:return self.focus
-                if dialog==panel['dialog'] and panel['media'] in ('movie','tv') and type(panel['id']) is int and panel['id']>0:
-                    return panel['dialog'],panel['nonce'],panel['media'],panel['id']
-            except (ValueError,TypeError,KeyError):pass
+        # Browsing Home never starts trailers. Only an explicitly opened title
+        # panel can own an automatic preview, including its resolver transition.
         if (self.core is None or self.window.getProperty(ENABLED) != 'true'
-                or self.addon.getSetting('device_home_previews') == 'false'
-                or xbmcgui.getCurrentWindowId() != 10000):
-            return None
-        dialog = xbmcgui.getCurrentWindowDialogId()
-        modal = xbmc.getCondVisibility('System.HasActiveModalDialog')
-        if self.path and (dialog in PLAYER_BUSY_DIALOGS or (dialog == NO_MODAL_DIALOG and modal)):
-            # Kodi evaluates rail labels in the dialog context while resolving
-            # video. The modal flag can also change before Kodi exposes its ID.
-            # Recheck the actual Home card once that dialog goes away.
-            return self.focus
-        if modal:
+                or self.addon.getSetting('device_home_previews') == 'false'):
             return None
         try:
-            rail = self.window.getFocusId()
-        except RuntimeError:
-            return None
-        if rail not in trailers.HOME_RAILS:
-            return None
-        path = urlsplit(xbmc.getInfoLabel(f'Container({rail}).ListItem.Property(mdm_home_title)'))
-        params = parse_qs(path.query)
-        if path.netloc != 'plugin.video.mdm.flix' or params.get('action') != ['home_title']:
-            return None
-        media = params.get('media_type', [''])[0]
-        identifier = params.get('tmdb_id', [''])[0]
-        if media in ('movie', 'episode', 'tv') and identifier.isdecimal():
-            return rail, path.query, 'movie' if media == 'movie' else 'tv', int(identifier)
+            panel = json.loads(self.window.getProperty('mdm_title_preview'))
+            dialog = xbmcgui.getCurrentWindowDialogId()
+            if self.path and (dialog in PLAYER_BUSY_DIALOGS or
+                    (dialog == NO_MODAL_DIALOG and xbmc.getCondVisibility('System.HasActiveModalDialog'))):
+                return self.focus
+            if (dialog == panel['dialog'] and panel['media'] in ('movie','tv')
+                    and type(panel['id']) is int and panel['id'] > 0):
+                return panel['dialog'],panel['nonce'],panel['media'],panel['id']
+        except (ValueError,TypeError,KeyError):
+            pass
         return None
 
     def load(self, focus):
@@ -179,6 +162,16 @@ class HomePreview:
             if isinstance(audio, dict) and audio.get('muted') is True:
                 rpc('Application.SetMute', mute=False)
 
+    def promote(self):
+        # UP is an explicit request for audible fullscreen playback. It must
+        # unmute even when Kodi was already muted before this preview started.
+        xbmc.executebuiltin('Action(FullScreen)', True)
+        self.restore_audio = False
+        if rpc('Application.SetMute', mute=False) is not False:
+            xbmcgui.Dialog().notification('Watch Trailer', 'Could not enable trailer audio. Check Kodi volume controls.')
+        self.release()
+        self.focus = None
+
     def interrupt(self):
         if not self.path:
             return True
@@ -200,7 +193,7 @@ class HomePreview:
 
     def tick(self):
         if self.token and self.window.getProperty(FULLSCREEN)==self.token and self.owns_playback():
-            xbmc.executebuiltin('Action(FullScreen)',True);self.release();self.focus=None;return
+            self.promote();return
         cancel=self.window.getProperty('mdm_preview_cancel')
         if cancel and self.window.getProperty('mdm_preview_cancelled')!=cancel:
             if self.cancel_request!=cancel:
@@ -232,8 +225,7 @@ class HomePreview:
                 elif xbmc.getCondVisibility(trailers.BUSY) and not self.window.getProperty('mdm_title_preview'):
                     self.window.clearProperty(ACTIVE)
                 elif self.window.getProperty(FULLSCREEN) == self.token:
-                    xbmc.executebuiltin('Action(FullScreen)', True)
-                    self.release()
+                    self.promote()
                 else:
                     trailers.clear_loading(self.window,self.token)
                     self.window.setProperty(ACTIVE, self.token)

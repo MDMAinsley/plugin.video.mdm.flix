@@ -176,3 +176,10 @@ Fire TV acceptance: check the expanded panel, both Play choices, five-second pre
 Each explicit trailer and automatic preview uses a fresh non-resuming playback URL and refreshes the official TMDB trailer listing. Finished player items no longer count as active playback. Previous request/loading state is discarded without deleting YouTube account data or unrelated caches. Preview lookups are generation-scoped, bounded and ignored after cancellation or timeout; late results cannot clear or start a newer attempt.
 
 MDM Skin 0.4.2 keeps artwork visible and hides busy/progress circles only while an MDM trailer is resolving. The quiet-loading marker clears when video actually starts, ends, fails, is cancelled or times out. Setup/error dialogs and ordinary feature/update loading remain visible. Slow or failed loads return to artwork rather than holding a spinner indefinitely.
+
+
+### Title-only previews, loading notice and audible fullscreen (0.17.44)
+
+Browsing or hovering Home cards never starts a trailer. Open a film/show to get its five-second muted preview, subject to the existing device/mode preference. The renamed preview setting retains its stored value. Manual Watch Trailer remains available.
+
+A passive themed Trailer loading... notice replaces the rings while Kodi resolves a trailer. It adds no window, focus target or input lock and disappears with the owned loading state. Press UP explicitly unmutes Kodi when promoting a preview, including if Kodi was already muted before the preview. Dismissing an unpromoted preview continues to preserve the previous mute state. No volume level is changed.

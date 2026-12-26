@@ -93,4 +93,40 @@ class PreviewRecovery(unittest.TestCase):
   p=self.p;p.path='completed';p.token='token';p.started=True;p.attempted=True
   with patch.object(preview,'monotonic',return_value=100):p.tick()
   self.assertIsNone(p.path);self.assertEqual(list(p.cancelled_paths),[])
+ def test_up_unmutes_even_when_preview_did_not_own_the_previous_mute(self):
+  p=self.p;p.path='preview';p.token='token';p.restore_audio=False;p.owns_playback=Mock(return_value=True)
+  window.setProperty(preview.FULLSCREEN,'token')
+  with patch.object(preview,'rpc',return_value=False) as audio:p.tick()
+  audio.assert_called_once_with('Application.SetMute',mute=False)
+  self.assertIsNone(p.path);self.assertFalse(window.getProperty(preview.FULLSCREEN))
+ def test_up_unmutes_once_after_a_preview_that_applied_mute(self):
+  p=self.p;p.path='preview';p.token='token';p.restore_audio=True;p.owns_playback=Mock(return_value=True)
+  window.setProperty(preview.FULLSCREEN,'token')
+  with patch.object(preview,'rpc',return_value=False) as audio:p.tick()
+  audio.assert_called_once_with('Application.SetMute',mute=False)
+  self.assertFalse(p.restore_audio)
+ def test_dismissing_an_already_muted_preview_preserves_original_mute(self):
+  p=self.p;p.restore_audio=False
+  with patch.object(preview,'rpc') as audio:p.release()
+  audio.assert_not_called()
+ def test_home_hover_without_an_open_panel_never_selects_a_trailer(self):
+  p=self.p;p.addon=types.SimpleNamespace(getSetting=lambda key:'true')
+  window.setProperty(preview.ENABLED,'true')
+  window.getFocusId=lambda:5100
+  xbmc.getInfoLabel.return_value='plugin://plugin.video.mdm.flix/?action=home_title&media_type=movie&tmdb_id=1'
+  # Use the real selector rather than this fixture's fixed-title override.
+  self.assertIsNone(preview.HomePreview.focused_title(p))
+ def test_closing_title_panel_removes_preview_eligibility(self):
+  p=self.p;p.addon=types.SimpleNamespace(getSetting=lambda key:'true')
+  window.setProperty(preview.ENABLED,'true');window.setProperty('mdm_title_preview','{"media":"movie","id":1,"dialog":13000,"nonce":"panel"}')
+  gui.getCurrentWindowDialogId.return_value=13000
+  self.assertEqual(preview.HomePreview.focused_title(p),(13000,'panel','movie',1))
+  window.clearProperty('mdm_title_preview')
+  self.assertIsNone(preview.HomePreview.focused_title(p))
+  gui.getCurrentWindowDialogId.return_value=9999
+ def test_up_request_unmutes_before_the_title_dialog_closes(self):
+  window.setProperty(preview.ACTIVE,'token')
+  with patch.object(preview,'rpc',return_value=False) as audio:preview.request_fullscreen()
+  audio.assert_called_once_with('Application.SetMute',mute=False)
+  self.assertEqual(window.getProperty(preview.FULLSCREEN),'token')
 if __name__=='__main__':unittest.main()

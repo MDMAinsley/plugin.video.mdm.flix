@@ -12,7 +12,7 @@ class Window:
  def setProperty(self,k,v):self.props[k]=v
  def clearProperty(self,k):self.props.pop(k,None)
 window=Window();player=Mock();player.isPlaying.return_value=False;player.isPlayingVideo.return_value=False
-xbmc=types.SimpleNamespace(Player=lambda:player,getCondVisibility=Mock(return_value=False),getInfoLabel=Mock(return_value=''),executebuiltin=Mock())
+xbmc=types.SimpleNamespace(executeJSONRPC=Mock(return_value='{"result":false}'),Player=lambda:player,getCondVisibility=Mock(return_value=False),getInfoLabel=Mock(return_value=''),executebuiltin=Mock())
 gui=types.SimpleNamespace(Window=lambda _:window,getCurrentWindowId=Mock(return_value=10000),getCurrentWindowDialogId=Mock(return_value=9999))
 client=Mock()
 mods={'xbmc':xbmc,'xbmcgui':gui,'resources.lib.catalogue.tmdb':types.SimpleNamespace(TMDB=lambda *a:client,CatalogueError=CatalogueError,number=lambda v,*a:int(v)),

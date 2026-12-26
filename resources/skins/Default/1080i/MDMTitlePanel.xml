@@ -280,5 +280,33 @@
       <animation effect="slide" start="-245,-35" end="0,0" time="180" tween="cubic" easing="out" condition="String.IsEqual(Window(home).Property(mdm_title_from_home),true)">WindowOpen</animation>
       <animation effect="slide" start="0,0" end="-245,-35" time="180" tween="cubic" easing="out" condition="String.IsEqual(Window(home).Property(mdm_title_from_home),true)">WindowClose</animation>
     </control>
+  <control type="group">
+  <visible>!String.IsEmpty(Window(home).Property(mdm_trailer_loading))</visible>
+  <control type="image">
+    <left>755</left>
+    <top>920</top>
+    <width>410</width>
+    <height>72</height>
+    <texture colordiffuse="FF18151F" border="8">title-panel.png</texture>
+  </control>
+  <control type="image">
+    <left>767</left>
+    <top>940</top>
+    <width>4</width>
+    <height>32</height>
+    <texture colordiffuse="FF8754CF" border="8">title-panel.png</texture>
+  </control>
+  <control type="label">
+    <left>785</left>
+    <top>920</top>
+    <width>360</width>
+    <height>72</height>
+    <font>font12</font>
+    <label>Trailer loading...</label>
+    <align>center</align>
+    <aligny>center</aligny>
+    <textcolor>FFF5F3F8</textcolor>
+  </control>
+</control>
   </controls>
 </window>
