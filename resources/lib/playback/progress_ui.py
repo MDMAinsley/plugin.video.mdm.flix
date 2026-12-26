@@ -202,8 +202,9 @@ def show(nav,addon,core,params):
             nav.add_playable('Rescrape & Auto', 'autoplay', params=fresh_params, **metadata)
         try:
             media='movie' if item['media_type']=='movie' else 'tv'
-            saved=any(membership['id']==1 for membership in Library(addon).memberships(media,item['tmdb_id']))
-        except LibraryError:
+            from resources.lib.personal_sync import Personal
+            saved=Personal(addon).value(media,item['tmdb_id'])[0]
+        except (LibraryError,MDBError):
             saved=False
         nav.add_action('Remove from My List' if saved else 'Save to My List','progress_unsave' if saved else 'progress_save',params=common,**metadata)
         nav.add_action('Lists and rating','progress_lists',params=common,**metadata)
@@ -250,6 +251,12 @@ def action(addon,core,params):
             item=title_identity(params)
             media='movie' if item['media_type']=='movie' else 'tv'
             if operation=='progress_lists':library_action(addon,core,dict(action='library_manage',media_type=media,tmdb_id=item['tmdb_id']));return
+            from resources.lib.personal_sync import Personal
+            personal=Personal(addon)
+            if personal.account():
+                row=title_row(Library(addon),addon,core,media,item['tmdb_id'])
+                message=personal.edit(row,'watchlist',0 if operation=='progress_unsave' else 1)
+                xbmcgui.Dialog().notification('MDM Flix',message);return
             library=Library(addon)
             if operation=='progress_unsave':library.remove(1,media,item['tmdb_id'])
             else:library.add(title_row(library,addon,core,media,item['tmdb_id']))

@@ -34,14 +34,17 @@ def add_title(nav, addon, label, media, identifier, artwork=None, info=None,
     context.append(("Title actions", "ActivateWindow(Videos,plugin://plugin.video.mdm.flix/?"+
                     urlencode(dict(params,action="progress_details"))+",return)"))
     context.extend(extra_context or [])
+    properties = dict(properties or {})
+    if not is_episode:
+        properties.setdefault('mdm_home_title', 'plugin://plugin.video.mdm.flix/?'+urlencode(dict(params,action='home_title')))
     common = dict(params=params, artwork=artwork, info=info, context_menu=context)
     if properties:
         properties = dict(properties)
         if 'mdm_home_title_text' in properties:
             properties['mdm_home_title_fallback'] = '' if (artwork or {}).get('clearlogo') else properties['mdm_home_title_text']
         common['properties'] = properties
-    if media == "tv" and not is_episode:
-        nav.add_folder(label, "tv_seasons", **common)
+    if not is_episode:
+        nav.add_action(label, "home_title", **common)
     elif addon.getSetting("playback_mode") == "Autoplay":
         if is_episode and info and info.get("resume_point"):
             params["kodi_resume"] = "1"

@@ -185,6 +185,8 @@ def run(addon):
     resume_worker=start_resume_sync(addon,monitor,observer.boot_id)
     from resources.lib.catalogue.artwork_recovery import start as start_artwork
     artwork_worker=start_artwork(addon,monitor)
+    from resources.lib.personal_sync import start as start_personal_sync
+    personal_worker=start_personal_sync(addon,monitor)
     from resources.lib.catalogue.trailers import TrailerPlayback
     from resources.lib.catalogue.trailer_preview import HomePreview
     trailer_playback = TrailerPlayback()

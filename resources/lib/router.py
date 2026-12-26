@@ -120,6 +120,10 @@ class Router:
             request_fullscreen()
             return
 
+        elif action == 'title_related':
+            from resources.lib.title_panel import related
+            related(nav,self.addon,self.core,self.params)
+
         elif action == "home_title":
             from resources.lib.home_title import show
             show(nav, self.addon, self.core, self.params)

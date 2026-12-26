@@ -158,3 +158,14 @@ Choose Selected quality = 1080p and Quality filter = Exact with lower-quality fa
 MDM shared catalogue matches are the sole automatic timing provider. Streams are never selected for embedded chapters or IntroDB timing matches. Watch percentage and Seconds from end use their own selected values; MDM timings falls back to Seconds from end when no matched marker exists. The countdown setting controls early autoplay only. Natural file end continues to the next episode even with countdown disabled, subject to the Still Watching gate, episode controls being enabled and a released successor being available. Stop, playback error and switching away cancel end ownership. Source-local not-ready failures try another eligible source within the configured attempt limit and 75-second resolution budget; cancellation, account errors and service cooldowns stop the run.
 
 Lower-quality fallback retains all size, connection, provider and account limits. Source-local failures permit another candidate; cancellation and account/service errors still stop. Flix limits attempts per quality and uses one 75-second resolution budget, with at most 30 candidates total.
+
+
+## Expanded title panel (0.17.42)
+
+Films and shows open a title panel from Home and catalogue results. Play always uses autoplay; Play (Source Select) always opens source selection. Shows offer Episodes and use the saved current/next episode when available. More options retains Rescrape & Select, Rescrape & Auto and explicit device-local lists. Back returns to the selected card.
+
+On preview-enabled devices, the panel keeps a running preview of the same title or starts its muted preview after five seconds. The bold Press UP cue uses the detected keyboard or Fire TV remote icon. UP promotes the preview to fullscreen and restores the previous audio state. Basic modes retain manual Watch Trailer.
+
+When MDBList viewing sync is enabled, My List uses the account's Watchlist and ratings use MDBList's rating API. Like means 10/10; selecting Liked clears that rating. A separate Rate button offers the full scale. Changes are saved to an account-scoped durable queue and shown immediately, then read back from MDBList before being marked complete. Failed or unconfirmed changes remain queued; rate limits delay retries. Background snapshots refresh every five minutes and the Home refresh action requests a new pull. Existing local lists are never silently uploaded. With sync off, title actions use the local My List and ratings.
+
+Fire TV acceptance: check the expanded panel, both Play choices, five-second preview and UP promotion. Add/remove a Watchlist title and rate it, then refresh on a second connected device to confirm the live account round trip.

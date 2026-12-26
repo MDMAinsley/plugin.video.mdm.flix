@@ -45,6 +45,18 @@ def show_continue(nav, addon, core, row_kind='resume'):
 
 
 def show_home_list(nav, addon, core):
+    from resources.lib.personal_sync import Personal
+    from resources.lib.library_ui import card_metadata
+    from resources.lib.catalogue.cards import add_title
+    rows=Personal(addon).rows()
+    if rows is not None:
+        pending=[]
+        for row in rows[:ROW_LIMIT]:
+            add_title(nav,addon,row['title'],row['media'],row['tmdb_id'],properties=dict(title_link(media_type=row['media'],tmdb_id=row['tmdb_id']),mdm_home_title_text=row['title']),**card_metadata(row,addon,core,pending))
+        request('my_list',pending)
+        nav.end('videos',cache=False)
+        return
+
     from resources.lib.catalogue.cards import add_title
     from resources.lib.library_store import Library, LibraryError
     from resources.lib.library_ui import card_metadata

@@ -67,14 +67,5 @@ def choose(actions):
 
 
 def show(nav, addon, core, params):
-    actions = TitleActions()
-    progress_ui.show(actions, addon, core, dict(params, action='progress_details'))
-    if not actions.entries:
-        return
-    try:
-        selected = choose(actions)
-    except (AttributeError, RuntimeError):
-        selected = xbmcgui.Dialog().select(actions.title, [label for label, _, _ in actions.entries])
-    if 0 <= selected < len(actions.entries):
-        _, command, target = actions.entries[selected]
-        xbmc.executebuiltin(command.format(nav.build_url(**target)))
+    from resources.lib.title_panel import show as panel
+    panel(nav, addon, core, params)

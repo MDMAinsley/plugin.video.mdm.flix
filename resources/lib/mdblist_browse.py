@@ -137,7 +137,9 @@ def action(addon, action_name):
             count = Outbox(store).count(current['sync_id'])
             changes = len(Actions(store).kinds(current['sync_id']))
             status = current.get('sync_status') or 'Waiting for the next eligible stop position.'
-            dialog.ok(TITLE, 'Pending positions: {}\nPending watched or clear changes: {}\n{}'.format(count,changes,status))
+            from .personal_sync import Personal
+            personal=Personal(addon).pending()
+            dialog.ok(TITLE, 'Pending positions: {}\nPending watched or clear changes: {}\nPending Watchlist or rating changes: {}\n{}'.format(count,changes,personal,status))
         elif action_name in ('mdblist_import_watchlist', 'mdblist_import_progress'):
             if not current:
                 dialog.ok(TITLE, 'Connect MDBList before importing.')

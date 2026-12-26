@@ -41,6 +41,11 @@ def update_home_list_label(library):
 
 
 def home_list_action(addon, choose=False):
+    from resources.lib.personal_sync import Personal
+    if Personal(addon).account():
+        xbmcgui.Window(10000).setProperty('mdm_home_list_label','Watchlist')
+        if choose:xbmcgui.Dialog().ok('MDBList Watchlist','Your home list uses MDBList while sync is enabled. Switch to Local only under Viewing progress to use device-local lists.')
+        return
     try:
         library = Library(addon)
         if choose:
@@ -74,6 +79,15 @@ def show(nav, addon, core, params):
             nav.add_action('Create a list…','library_create')
             nav.end('videos');return
         home_list = params.get('action')=='library_home_list'
+        if home_list:
+            from resources.lib.personal_sync import Personal
+            remote=Personal(addon).rows()
+            if remote is not None:
+                from resources.lib.catalogue.cards import add_title
+                pending=[]
+                for row in remote:add_title(nav,addon,row['title'],row['media'],row['tmdb_id'],**card_metadata(row,addon,core,pending))
+                from resources.lib.catalogue.artwork_recovery import request
+                request('my_list',pending);nav.end('videos',cache=False);return
         identifier=library.home_list()['id'] if home_list else params.get('list_id')
         kind=params.get('filter','all')
         rows=library.rows(identifier,kind)

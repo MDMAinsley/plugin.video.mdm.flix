@@ -60,8 +60,18 @@ class HomePreview:
         self.cancelled_paths = deque(maxlen=8)
         self.window.clearProperty(ACTIVE)
         self.window.clearProperty(FULLSCREEN)
+        self.window.setProperty("mdm_preview_service","1")
+        self.cancel_request=None
 
     def focused_title(self):
+        if self.core is not None and self.window.getProperty(ENABLED)=='true' and self.addon.getSetting('device_home_previews')!='false':
+            try:
+                panel=json.loads(self.window.getProperty('mdm_title_preview'))
+                dialog=xbmcgui.getCurrentWindowDialogId()
+                if self.path and dialog in PLAYER_BUSY_DIALOGS:return self.focus
+                if dialog==panel['dialog'] and panel['media'] in ('movie','tv') and type(panel['id']) is int and panel['id']>0:
+                    return panel['dialog'],panel['nonce'],panel['media'],panel['id']
+            except (ValueError,TypeError,KeyError):pass
         if (self.core is None or self.window.getProperty(ENABLED) != 'true'
                 or self.addon.getSetting('device_home_previews') == 'false'
                 or xbmcgui.getCurrentWindowId() != 10000):
@@ -176,13 +186,23 @@ class HomePreview:
         return False
 
     def tick(self):
+        if self.token and self.window.getProperty(FULLSCREEN)==self.token and self.owns_playback():
+            xbmc.executebuiltin('Action(FullScreen)',True);self.release();self.focus=None;return
+        cancel=self.window.getProperty('mdm_preview_cancel')
+        if cancel and self.window.getProperty('mdm_preview_cancelled')!=cancel:
+            if self.cancel_request!=cancel:self.cancel_request=cancel;self.generation+=1
+            self.interrupt()
+            if not self.path:self.window.setProperty('mdm_preview_cancelled',cancel)
+            return
         now = monotonic()
         focus = self.focused_title()
         if focus != self.focus:
+            same_title=bool(focus and self.focus and focus[2:]==self.focus[2:] and self.owns_playback())
             self.focus, self.focus_since = focus, now
-            self.generation += 1
-            self.attempted = False
-            self.interrupt()
+            if not same_title:
+                self.generation += 1
+                self.attempted = False
+                self.interrupt()
 
         if self.path:
             if self.cancelled:
@@ -192,7 +212,7 @@ class HomePreview:
                 if not self.started:
                     if now >= self.deadline:
                         self.interrupt()
-                elif xbmc.getCondVisibility(trailers.BUSY):
+                elif xbmc.getCondVisibility(trailers.BUSY) and not self.window.getProperty('mdm_title_preview'):
                     self.window.clearProperty(ACTIVE)
                 elif self.window.getProperty(FULLSCREEN) == self.token:
                     xbmc.executebuiltin('Action(FullScreen)', True)
@@ -220,6 +240,7 @@ class HomePreview:
             self.load(focus)
 
     def close(self):
+        self.window.clearProperty('mdm_preview_service')
         self.generation += 1
         try:
             if self.owns_playback():

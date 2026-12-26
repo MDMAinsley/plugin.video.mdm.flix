@@ -51,19 +51,16 @@ class Navigator:
             isFolder=False,
         )
 
-    def add_action(self, label, action, params=None, artwork=None, info=None):
+    def add_action(self, label, action, params=None, artwork=None, info=None, context_menu=None, properties=None):
         params = dict(params or {})
         params["action"] = action
-
         url = self.build_url(**params)
         item = create_folder_item(label, artwork=artwork, info=info)
-
-        xbmcplugin.addDirectoryItem(
-            handle=self.handle,
-            url=url,
-            listitem=item,
-            isFolder=False,
-        )
+        for key, value in (properties or {}).items():
+            item.setProperty(key, value)
+        if context_menu:
+            item.addContextMenuItems(context_menu)
+        xbmcplugin.addDirectoryItem(handle=self.handle, url=url, listitem=item, isFolder=False)
 
     def category(self, label):
         xbmcplugin.setPluginCategory(self.handle, label)
