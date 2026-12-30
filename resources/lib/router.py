@@ -279,6 +279,11 @@ class Router:
             show_scrape_options(self.params)
             return
 
+        elif action == 'home_shelf':
+            from resources.lib.catalogue.shelf_screen import show
+            show(nav, self.addon, self.core, self.params)
+            return
+
         elif action == "title_info":
             from resources.lib.catalogue.cards import show_info
             show_info(self.addon, self.core, self.params)

@@ -85,7 +85,7 @@ class TMDB:
         return data
 
     def listing(self, media, kind, page=1, query=""):
-        if media not in ("movie", "tv") or kind not in ("popular", "trending", "search", "christmas"):
+        if media not in ("movie", "tv") or kind not in ("popular", "trending", "search", "christmas", "now_playing"):
             raise CatalogueError("Unknown catalogue list.")
         params = {"page": number(page, 1, 500)}
         if kind == "christmas":
@@ -94,6 +94,10 @@ class TMDB:
             params.update(with_keywords="207317", include_adult="false", sort_by="popularity.desc")
             params["primary_release_date.lte"] = date.today().isoformat()
             return self.request("discover/movie", params, field="results")
+        if kind == "now_playing":
+            if media != "movie":raise CatalogueError("In cinemas is a movie catalogue.")
+            params["region"] = self.language.rsplit("-", 1)[1]
+            return self.request("movie/now_playing", params, field="results")
         endpoint = media + "/popular"
         if kind == "trending":
             endpoint = "trending/" + media + "/week"

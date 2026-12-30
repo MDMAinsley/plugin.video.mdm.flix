@@ -12,7 +12,7 @@ def title_link(**identity):
     return {'mdm_home_title': 'plugin://plugin.video.mdm.flix/?' + urlencode(dict(identity, action='home_title'))}
 
 
-def show_continue(nav, addon, core, row_kind='resume'):
+def show_continue(nav, addon, core, row_kind='resume', limit=ROW_LIMIT):
     from resources.lib.playback.progress import ProgressError
     from resources.lib.playback.progress_ui import continuation_label, continued, identity_params, play_entry, title_metadata
     from resources.lib.playback.viewing import Viewing
@@ -21,7 +21,7 @@ def show_continue(nav, addon, core, row_kind='resume'):
     next_pending=[]
     if addon.getSetting('progress_enabled') != 'false':
         try:
-            for row in continued(Viewing(addon), addon, core, limit=ROW_LIMIT,row_kind=row_kind,pending=next_pending):
+            for row in continued(Viewing(addon), addon, core, limit=limit,row_kind=row_kind,pending=next_pending):
                 item = row['item']
                 label = continuation_label(row).removesuffix(' · Next episode') if row_kind=='next' else continuation_label(row)
                 metadata = title_metadata(addon, core, item, row, cache_only=True, pending=pending)
@@ -44,14 +44,14 @@ def show_continue(nav, addon, core, row_kind='resume'):
     nav.end('videos', cache=False)
 
 
-def show_home_list(nav, addon, core):
+def show_home_list(nav, addon, core, limit=ROW_LIMIT):
     from resources.lib.personal_sync import Personal
     from resources.lib.library_ui import card_metadata
     from resources.lib.catalogue.cards import add_title
     rows=Personal(addon).rows()
     if rows is not None:
         pending=[]
-        for row in rows[:ROW_LIMIT]:
+        for row in rows[:limit]:
             add_title(nav,addon,row['title'],row['media'],row['tmdb_id'],properties=dict(title_link(media_type=row['media'],tmdb_id=row['tmdb_id']),mdm_home_title_text=row['title']),**card_metadata(row,addon,core,pending))
         request('my_list',pending)
         nav.end('videos',cache=False)
@@ -64,7 +64,7 @@ def show_home_list(nav, addon, core):
     pending=[]
     try:
         library = Library(addon)
-        for row in library.rows(library.home_list()['id'], limit=ROW_LIMIT):
+        for row in library.rows(library.home_list()['id'], limit=limit):
             add_title(nav, addon, row['title'], row['media'], row['tmdb_id'],
                       properties=dict(title_link(media_type=row['media'], tmdb_id=row['tmdb_id']), mdm_home_title_text=row['title']),
                       **card_metadata(row, addon, core, pending))
@@ -74,16 +74,17 @@ def show_home_list(nav, addon, core):
     nav.end('videos', cache=False)
 
 
-def show(nav, addon, core, params):
+def _show(nav, addon, core, params):
     row = params.get('row')
+    limit = 8 if params.get('limit') == '8' else ROW_LIMIT
     if row == 'continue':
-        return show_continue(nav, addon, core)
+        return show_continue(nav, addon, core, limit=limit)
     if row == 'next':
-        return show_continue(nav, addon, core, 'next')
+        return show_continue(nav, addon, core, 'next', limit=limit)
     if row == 'my_list':
-        return show_home_list(nav, addon, core)
+        return show_home_list(nav, addon, core, limit=limit)
 
-    media = "movie" if row == "christmas" else params.get("media_type", "movie")
+    media = "movie" if row in ("christmas", "cinemas") else params.get("media_type", "movie")
     if media not in ("movie", "tv"):
         nav.end()
         return
@@ -93,7 +94,8 @@ def show(nav, addon, core, params):
         return
     pending=[]
     try:
-        data = client.listing(media, "christmas" if row == "christmas" else "trending", 1)
+        kind = "christmas" if row == "christmas" else "now_playing" if row == "cinemas" else "popular"
+        data = client.listing(media, kind, 1)
         count = 0
         # Limit raw processing as well as rendered entries, even if a fixture/API
         # returns an unexpectedly huge page. The TMDB request uses Core's cache.
@@ -113,9 +115,17 @@ def show(nav, addon, core, params):
                       artwork=images, info=metadata,
                       properties=dict(title_link(media_type=media, tmdb_id=identifier), mdm_home_title_text=metadata["title"], mdm_home_subtitle=str(metadata.get("year") or "")))
             count += 1
-            if count == ROW_LIMIT:
+            if count == limit:
                 break
     except CatalogueError:
         pass  # Empty row; home settings/navigation remains available, no modal.
-    request("christmas" if row == "christmas" else media,pending)
+    request(row if row in ("christmas", "cinemas") else media,pending)
     nav.end("movies" if media == "movie" else "tvshows")
+
+
+def show(nav, addon, core, params):
+    from resources.lib.catalogue.home_loading import complete
+    try:
+        return _show(nav, addon, core, params)
+    finally:
+        complete(params)

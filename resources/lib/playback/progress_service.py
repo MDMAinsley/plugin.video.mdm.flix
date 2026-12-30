@@ -207,9 +207,17 @@ def run(addon):
     voice_setup = WatchSetting(addon)
     from resources.lib.catalogue.youtube_setup import WatchSetup
     youtube_setup = WatchSetup(addon)
+    from resources.lib.catalogue.home_loading import Loader
+    home_loader = Loader()
     next_observation = time.monotonic()
     try:
         while not monitor.waitForAbort(0.25):
+            try:
+                home_loader.tick()
+            except RuntimeError:
+                # A disappearing Home window must never stop playback tracking
+                # or the episode-control observer during a Kodi window change.
+                pass
             preview.tick()
             now = time.monotonic()
             if now >= next_observation:
