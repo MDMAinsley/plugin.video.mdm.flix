@@ -308,111 +308,120 @@
       </control>
       <control type="list" id="301">
         <left>350</left>
-        <top>785</top>
+        <top>765</top>
         <width>1220</width>
-        <height>180</height>
-        <orientation>vertical</orientation>
+        <height>200</height>
+        <orientation>horizontal</orientation>
         <scrolltime>160</scrolltime>
         <onup>300</onup>
         <ondown>104</ondown>
-        <onleft>300</onleft>
-        <onright>300</onright>
-        <itemlayout width="1220" height="90">
+        <onleft>301</onleft>
+        <onright>301</onright>
+        <itemlayout width="244" height="200">
           <control type="image">
             <left>0</left>
             <top>0</top>
-            <width>1220</width>
-            <height>85</height>
-            <texture colordiffuse="FF26212F">mdm-white.png</texture>
+            <width>238</width>
+            <height>196</height>
+            <texture colordiffuse="FF26212F" border="8">title-panel.png</texture>
           </control>
           <control type="image">
             <left>5</left>
             <top>5</top>
-            <width>130</width>
-            <height>73</height>
-            <texture colordiffuse="FFFFFFFF">$INFO[ListItem.Art(thumb)]</texture>
+            <width>228</width>
+            <height>128</height>
+            <texture>$INFO[ListItem.Art(thumb)]</texture>
             <aspectratio>scale</aspectratio>
-          </control>
-          <control type="label">
-            <left>155</left>
-            <top>8</top>
-            <width>1040</width>
-            <height>34</height>
-            <label>$INFO[ListItem.Label]</label>
-            <font>font13</font>
-            <textcolor>FFF5F3F8</textcolor>
-          </control>
-          <control type="label">
-            <left>155</left>
-            <top>43</top>
-            <width>1040</width>
-            <height>32</height>
-            <label>$INFO[ListItem.Label2]</label>
-            <font>font12</font>
-            <textcolor>FFF5F3F8</textcolor>
           </control>
           <control type="progress">
             <left>5</left>
-            <top>76</top>
-            <width>130</width>
+            <top>129</top>
+            <width>228</width>
             <height>4</height>
             <info>ListItem.Property(progress)</info>
-            <midtexture colordiffuse="FF8754CF">mdm-white.png</midtexture>
             <texturebg colordiffuse="FF55505E">mdm-white.png</texturebg>
+            <midtexture colordiffuse="FF8754CF">mdm-white.png</midtexture>
+          </control>
+          <control type="label">
+            <left>8</left>
+            <top>137</top>
+            <width>222</width>
+            <height>30</height>
+            <label>$INFO[ListItem.Label]</label>
+            <font>font12</font>
+            <textcolor>FFF5F3F8</textcolor>
+          </control>
+          <control type="label">
+            <left>8</left>
+            <top>169</top>
+            <width>222</width>
+            <height>25</height>
+            <label>$INFO[ListItem.Label2]</label>
+            <font>font10</font>
+            <textcolor>FFF5F3F8</textcolor>
           </control>
         </itemlayout>
-        <focusedlayout width="1220" height="90">
+        <focusedlayout width="244" height="200">
           <control type="image">
             <left>0</left>
             <top>0</top>
-            <width>1220</width>
-            <height>85</height>
-            <texture colordiffuse="FF26212F">mdm-white.png</texture>
+            <width>238</width>
+            <height>196</height>
+            <texture colordiffuse="FF26212F" border="8">title-panel.png</texture>
           </control>
           <control type="image">
             <left>0</left>
             <top>0</top>
-            <width>1220</width>
-            <height>85</height>
-            <texture colordiffuse="FF8754CF">mdm-white.png</texture>
+            <width>238</width>
+            <height>196</height>
+            <texture colordiffuse="FF8754CF" border="8">title-panel.png</texture>
             <visible>Control.HasFocus(301)</visible>
           </control>
           <control type="image">
             <left>5</left>
             <top>5</top>
-            <width>130</width>
-            <height>73</height>
-            <texture colordiffuse="FFFFFFFF">$INFO[ListItem.Art(thumb)]</texture>
+            <width>228</width>
+            <height>128</height>
+            <texture>$INFO[ListItem.Art(thumb)]</texture>
             <aspectratio>scale</aspectratio>
-          </control>
-          <control type="label">
-            <left>155</left>
-            <top>8</top>
-            <width>1040</width>
-            <height>34</height>
-            <label>$INFO[ListItem.Label]</label>
-            <font>font13</font>
-            <textcolor>FFF5F3F8</textcolor>
-          </control>
-          <control type="label">
-            <left>155</left>
-            <top>43</top>
-            <width>1040</width>
-            <height>32</height>
-            <label>$INFO[ListItem.Label2]</label>
-            <font>font12</font>
-            <textcolor>FFF5F3F8</textcolor>
           </control>
           <control type="progress">
             <left>5</left>
-            <top>76</top>
-            <width>130</width>
+            <top>129</top>
+            <width>228</width>
             <height>4</height>
             <info>ListItem.Property(progress)</info>
-            <midtexture colordiffuse="FF8754CF">mdm-white.png</midtexture>
             <texturebg colordiffuse="FF55505E">mdm-white.png</texturebg>
+            <midtexture colordiffuse="FF8754CF">mdm-white.png</midtexture>
+          </control>
+          <control type="label">
+            <left>8</left>
+            <top>137</top>
+            <width>222</width>
+            <height>30</height>
+            <label>$INFO[ListItem.Label]</label>
+            <font>font12</font>
+            <textcolor>FFF5F3F8</textcolor>
+          </control>
+          <control type="label">
+            <left>8</left>
+            <top>169</top>
+            <width>222</width>
+            <height>25</height>
+            <label>$INFO[ListItem.Label2]</label>
+            <font>font10</font>
+            <textcolor>FFF5F3F8</textcolor>
           </control>
         </focusedlayout>
+      </control>
+      <control type="image">
+        <left>650</left>
+        <top>732</top>
+        <width>22</width>
+        <height>18</height>
+        <texture>buttons/spinctrl/arrow-light-down.png</texture>
+        <aspectratio>keep</aspectratio>
+        <visible>Control.IsVisible(300)</visible>
       </control>
     </control>
     <control type="group">

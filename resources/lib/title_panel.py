@@ -144,7 +144,7 @@ def show(nav, addon, core, params):
             except (MDBError,LibraryError,OSError,sqlite3.Error):xbmcgui.Dialog().notification('MDM Flix','Could not save. Check your MDBList connection and try again.')
         def season(self,number):
             self.selected_season=number;self.episode_rows=[]
-            self.getControl(300).setLabel('Specials' if number==0 else 'Season '+str(number)+'  v')
+            self.getControl(300).setLabel('Specials' if number==0 else 'Season '+str(number))
             self.getControl(301).reset();self.getControl(302).setLabel('Loading episodes...')
             self.episode_query.edit(str(number));self.episode_query.sent=-1;self.episode_query.submit(force=True)
         def tick(self):
@@ -158,6 +158,10 @@ def show(nav, addon, core, params):
             for row in rows:
                 item=xbmcgui.ListItem(label=row['label'],label2=row['detail']);item.setArt({'thumb':row['image']});item.setProperty('progress',str(row['progress']));items.append(item)
             self.getControl(301).reset();self.getControl(301).addItems(items)
+            target=model.get('target') or {}
+            if target.get('season')==self.selected_season:
+                index=next((i for i,row in enumerate(rows) if row['episode']==target.get('episode')),0)
+                self.getControl(301).selectItem(index)
             self.getControl(302).setLabel('Episodes' if items else 'No episodes available yet')
         def other_lists(self):
             from resources.lib.library_store import Library
@@ -231,7 +235,7 @@ def episode_rows(addon,core,model,season):
         progress=100 if record.get('watched') else min(99,int(position*100/duration)) if duration else 0
         detail=(str(raw['runtime'])+' min' if type(raw.get('runtime')) is int else '')
         if record.get('watched'):detail+=' · Watched'
-        elif position>=30:detail+=' · '+str(int(position//60))+':'+str(int(position%60)).zfill(2)+' watched'
+        elif position>=30:detail+=' · '+str(int(position//60))+':'+str(int(position%60)).zfill(2)
         aired=isinstance(raw.get('air_date'),str) and bool(raw['air_date']) and raw['air_date']<=today
         if not aired:detail+=' · Not yet aired'
         image=TMDB.image(raw.get('still_path'),'w500') or model['image']

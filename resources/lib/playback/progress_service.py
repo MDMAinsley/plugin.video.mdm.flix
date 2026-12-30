@@ -74,7 +74,8 @@ class Observer(xbmc.Player):
         started(self)
         try:candidate=tracking.read(self.getPlayingItem()) if self.isPlayingVideo() else None
         except RuntimeError:candidate=None
-        xbmcgui.Window(10000).setProperty('mdm_playing_episode','true' if candidate and candidate['item']['media_type']=='episode' else 'false')
+        from resources.lib.playback.display import publish
+        publish(candidate)
         from resources.lib.playback import next_prompt
         next_prompt.clear()
         with self.lock:
@@ -155,17 +156,20 @@ class Observer(xbmc.Player):
             self.active=None
 
     def onPlayBackStopped(self):
-        xbmcgui.Window(10000).clearProperty('mdm_playing_episode')
+        from resources.lib.playback.display import clear
+        clear()
         from resources.lib.playback import next_prompt
         next_prompt.clear()
         self.finish()
     def onPlayBackEnded(self):
-        xbmcgui.Window(10000).clearProperty('mdm_playing_episode')
+        from resources.lib.playback.display import clear
+        clear()
         from resources.lib.playback import next_prompt
         next_prompt.ended()
         self.finish()
     def onPlayBackError(self):
-        xbmcgui.Window(10000).clearProperty('mdm_playing_episode')
+        from resources.lib.playback.display import clear
+        clear()
         from resources.lib.playback import next_prompt
         next_prompt.clear()
         # Preserve the last confirmed checkpoint; an error is not completion.

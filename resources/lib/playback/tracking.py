@@ -27,6 +27,8 @@ def stamp(listitem):
         item=clean(row.get('extra',{}).get('item'))
     except ProgressError:
         return
+    from resources.lib.playback.display import native_tags
+    native_tags(listitem,item)
     resume=0
     try:
         previous=None if addon.getSetting('progress_enabled')=='false' else Viewing(addon).get(item)
