@@ -23,7 +23,6 @@ def stamp(listitem):
     current=_source.get()
     if not current:return
     row,addon,episode_chain=current
-    if addon.getSetting('progress_enabled')=='false' and not any(addon.getSetting(name)=='true' for name in ('episode_next_enabled','episode_intro_enabled')):return
     try:
         item=clean(row.get('extra',{}).get('item'))
     except ProgressError:

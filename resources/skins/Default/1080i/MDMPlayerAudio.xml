@@ -1,0 +1,195 @@
+<?xml version='1.0' encoding='utf-8'?>
+<window type="dialog">
+  <defaultcontrol always="true">100</defaultcontrol>
+  <controls>
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <texture colordiffuse="DB000000">mdm-white.png</texture>
+    </control>
+    <control type="image">
+      <left>260</left>
+      <top>280</top>
+      <width>1400</width>
+      <height>670</height>
+      <texture colordiffuse="FF18151F" border="8">title-panel.png</texture>
+    </control>
+    <control type="label">
+      <left>310</left>
+      <top>315</top>
+      <width>1180</width>
+      <height>60</height>
+      <label>Audio &amp; Subtitles</label>
+      <font>font45</font>
+      <textcolor>FFF5F3F8</textcolor>
+    </control>
+    <control type="label">
+      <left>310</left>
+      <top>395</top>
+      <width>570</width>
+      <height>45</height>
+      <label>Audio</label>
+      <font>font30</font>
+      <textcolor>FFF5F3F8</textcolor>
+    </control>
+    <control type="label">
+      <left>995</left>
+      <top>395</top>
+      <width>570</width>
+      <height>45</height>
+      <label>Subtitles</label>
+      <font>font30</font>
+      <textcolor>FFF5F3F8</textcolor>
+    </control>
+    <control type="list" id="100">
+      <left>310</left>
+      <top>455</top>
+      <width>600</width>
+      <height>350</height>
+      <orientation>vertical</orientation>
+      <scrolltime>160</scrolltime>
+      <onup>104</onup>
+      <ondown>104</ondown>
+      <onleft>101</onleft>
+      <onright>101</onright>
+      <itemlayout width="600" height="64">
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>590</width>
+          <height>60</height>
+          <texture colordiffuse="FF26212F" border="8">title-panel.png</texture>
+        </control>
+        <control type="label">
+          <left>18</left>
+          <top>10</top>
+          <width>555</width>
+          <height>42</height>
+          <label>$INFO[ListItem.Label]</label>
+          <font>font13</font>
+          <textcolor>FFF5F3F8</textcolor>
+        </control>
+      </itemlayout>
+      <focusedlayout width="600" height="64">
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>590</width>
+          <height>60</height>
+          <texture colordiffuse="FF26212F" border="8">title-panel.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>590</width>
+          <height>60</height>
+          <texture colordiffuse="FF8754CF" border="8">title-panel.png</texture>
+          <visible>Control.HasFocus(100)</visible>
+        </control>
+        <control type="label">
+          <left>18</left>
+          <top>10</top>
+          <width>555</width>
+          <height>42</height>
+          <label>$INFO[ListItem.Label]</label>
+          <font>font13</font>
+          <textcolor>FFF5F3F8</textcolor>
+        </control>
+      </focusedlayout>
+    </control>
+    <control type="list" id="101">
+      <left>995</left>
+      <top>455</top>
+      <width>600</width>
+      <height>350</height>
+      <orientation>vertical</orientation>
+      <scrolltime>160</scrolltime>
+      <onup>104</onup>
+      <ondown>104</ondown>
+      <onleft>100</onleft>
+      <onright>100</onright>
+      <itemlayout width="600" height="64">
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>590</width>
+          <height>60</height>
+          <texture colordiffuse="FF26212F" border="8">title-panel.png</texture>
+        </control>
+        <control type="label">
+          <left>18</left>
+          <top>10</top>
+          <width>555</width>
+          <height>42</height>
+          <label>$INFO[ListItem.Label]</label>
+          <font>font13</font>
+          <textcolor>FFF5F3F8</textcolor>
+        </control>
+      </itemlayout>
+      <focusedlayout width="600" height="64">
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>590</width>
+          <height>60</height>
+          <texture colordiffuse="FF26212F" border="8">title-panel.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>590</width>
+          <height>60</height>
+          <texture colordiffuse="FF8754CF" border="8">title-panel.png</texture>
+          <visible>Control.HasFocus(101)</visible>
+        </control>
+        <control type="label">
+          <left>18</left>
+          <top>10</top>
+          <width>555</width>
+          <height>42</height>
+          <label>$INFO[ListItem.Label]</label>
+          <font>font13</font>
+          <textcolor>FFF5F3F8</textcolor>
+        </control>
+      </focusedlayout>
+    </control>
+    <control type="button" id="104">
+      <left>310</left>
+      <top>850</top>
+      <width>600</width>
+      <height>62</height>
+      <label>Download subtitles</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>101</onup>
+      <ondown>100</ondown>
+      <onleft>105</onleft>
+      <onright>105</onright>
+    </control>
+    <control type="button" id="105">
+      <left>995</left>
+      <top>850</top>
+      <width>600</width>
+      <height>62</height>
+      <label>Done</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>101</onup>
+      <ondown>100</ondown>
+      <onleft>104</onleft>
+      <onright>104</onright>
+    </control>
+  </controls>
+</window>

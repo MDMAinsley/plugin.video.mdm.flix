@@ -10,6 +10,7 @@ import xbmc
 import xbmcgui
 
 from resources.lib.catalogue.tmdb import TMDB, CatalogueError, number
+from resources.lib.playback.audio import unmute
 
 YOUTUBE = 'plugin.video.youtube'
 VIDEO_KEY = re.compile(r'[A-Za-z0-9_-]{11}')
@@ -223,6 +224,7 @@ class TrailerPlayback:
             self.path=video_url(key)
             self.started=False;self.deadline=time.monotonic()+20
             mark_loading(self.window,token)
+            unmute()
             response=json.loads(xbmc.executeJSONRPC(json.dumps(dict(jsonrpc='2.0',id=1,method='Player.Open',
                            params=dict(item=dict(file=self.path),options=dict(resume=False))))))
             if 'error' in response:self.release()

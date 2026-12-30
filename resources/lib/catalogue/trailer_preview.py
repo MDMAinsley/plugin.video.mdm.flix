@@ -116,8 +116,9 @@ class HomePreview:
         if not audio['muted']:
             if rpc('Application.SetMute', mute=True) is not True:
                 return
-            self.restore_audio = True
+        self.restore_audio = True
         self.token = uuid4().hex
+        self.window.setProperty('mdm_preview_audio_owner', self.token)
         self.path = trailers.video_url(video['key'], mdm_preview=self.token)
         self.deadline = now + START_TIMEOUT
         try:
@@ -155,6 +156,8 @@ class HomePreview:
         trailers.clear_loading(self.window,self.token)
         self.window.clearProperty(ACTIVE)
         self.window.clearProperty(FULLSCREEN)
+        if self.window.getProperty('mdm_preview_audio_owner') == self.token:
+            self.window.clearProperty('mdm_preview_audio_owner')
         self.token = self.path = None
         self.cancelled = self.started = False
         if self.restore_audio:

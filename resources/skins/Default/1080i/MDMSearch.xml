@@ -1,0 +1,999 @@
+<?xml version='1.0' encoding='utf-8'?>
+<window type="dialog">
+  <defaultcontrol always="true">100</defaultcontrol>
+  <controls>
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <texture colordiffuse="FF0B0A10">mdm-white.png</texture>
+    </control>
+    <control type="label">
+      <left>75</left>
+      <top>45</top>
+      <width>800</width>
+      <height>65</height>
+      <label>Search</label>
+      <font>font45</font>
+      <textcolor>FFF5F3F8</textcolor>
+    </control>
+    <control type="edit" id="10">
+      <left>75</left>
+      <top>130</top>
+      <width>650</width>
+      <height>68</height>
+      <font>font30</font>
+      <textcolor>FFF5F3F8</textcolor>
+      <label />
+      <onup>19</onup>
+      <ondown>100</ondown>
+      <onright>500</onright>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+    </control>
+    <control type="button" id="12">
+      <left>75</left>
+      <top>218</top>
+      <width>650</width>
+      <height>54</height>
+      <label>Suggestions</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>10</onup>
+      <ondown>100</ondown>
+      <onleft>100</onleft>
+      <onright>500</onright>
+    </control>
+    <control type="label" id="20">
+      <left>795</left>
+      <top>135</top>
+      <width>1040</width>
+      <height>55</height>
+      <label />
+      <font>font13</font>
+      <textcolor>FFF5F3F8</textcolor>
+    </control>
+    <control type="button" id="100">
+      <left>75</left>
+      <top>300</top>
+      <width>92</width>
+      <height>64</height>
+      <label>A</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>12</onup>
+      <ondown>106</ondown>
+      <onleft>100</onleft>
+      <onright>101</onright>
+    </control>
+    <control type="button" id="101">
+      <left>180</left>
+      <top>300</top>
+      <width>92</width>
+      <height>64</height>
+      <label>B</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>12</onup>
+      <ondown>107</ondown>
+      <onleft>100</onleft>
+      <onright>102</onright>
+    </control>
+    <control type="button" id="102">
+      <left>285</left>
+      <top>300</top>
+      <width>92</width>
+      <height>64</height>
+      <label>C</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>12</onup>
+      <ondown>108</ondown>
+      <onleft>101</onleft>
+      <onright>103</onright>
+    </control>
+    <control type="button" id="103">
+      <left>390</left>
+      <top>300</top>
+      <width>92</width>
+      <height>64</height>
+      <label>D</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>12</onup>
+      <ondown>109</ondown>
+      <onleft>102</onleft>
+      <onright>104</onright>
+    </control>
+    <control type="button" id="104">
+      <left>495</left>
+      <top>300</top>
+      <width>92</width>
+      <height>64</height>
+      <label>E</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>12</onup>
+      <ondown>110</ondown>
+      <onleft>103</onleft>
+      <onright>105</onright>
+    </control>
+    <control type="button" id="105">
+      <left>600</left>
+      <top>300</top>
+      <width>92</width>
+      <height>64</height>
+      <label>F</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>12</onup>
+      <ondown>111</ondown>
+      <onleft>104</onleft>
+      <onright>500</onright>
+    </control>
+    <control type="button" id="106">
+      <left>75</left>
+      <top>376</top>
+      <width>92</width>
+      <height>64</height>
+      <label>G</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>100</onup>
+      <ondown>112</ondown>
+      <onleft>106</onleft>
+      <onright>107</onright>
+    </control>
+    <control type="button" id="107">
+      <left>180</left>
+      <top>376</top>
+      <width>92</width>
+      <height>64</height>
+      <label>H</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>101</onup>
+      <ondown>113</ondown>
+      <onleft>106</onleft>
+      <onright>108</onright>
+    </control>
+    <control type="button" id="108">
+      <left>285</left>
+      <top>376</top>
+      <width>92</width>
+      <height>64</height>
+      <label>I</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>102</onup>
+      <ondown>114</ondown>
+      <onleft>107</onleft>
+      <onright>109</onright>
+    </control>
+    <control type="button" id="109">
+      <left>390</left>
+      <top>376</top>
+      <width>92</width>
+      <height>64</height>
+      <label>J</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>103</onup>
+      <ondown>115</ondown>
+      <onleft>108</onleft>
+      <onright>110</onright>
+    </control>
+    <control type="button" id="110">
+      <left>495</left>
+      <top>376</top>
+      <width>92</width>
+      <height>64</height>
+      <label>K</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>104</onup>
+      <ondown>116</ondown>
+      <onleft>109</onleft>
+      <onright>111</onright>
+    </control>
+    <control type="button" id="111">
+      <left>600</left>
+      <top>376</top>
+      <width>92</width>
+      <height>64</height>
+      <label>L</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>105</onup>
+      <ondown>117</ondown>
+      <onleft>110</onleft>
+      <onright>500</onright>
+    </control>
+    <control type="button" id="112">
+      <left>75</left>
+      <top>452</top>
+      <width>92</width>
+      <height>64</height>
+      <label>M</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>106</onup>
+      <ondown>118</ondown>
+      <onleft>112</onleft>
+      <onright>113</onright>
+    </control>
+    <control type="button" id="113">
+      <left>180</left>
+      <top>452</top>
+      <width>92</width>
+      <height>64</height>
+      <label>N</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>107</onup>
+      <ondown>119</ondown>
+      <onleft>112</onleft>
+      <onright>114</onright>
+    </control>
+    <control type="button" id="114">
+      <left>285</left>
+      <top>452</top>
+      <width>92</width>
+      <height>64</height>
+      <label>O</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>108</onup>
+      <ondown>120</ondown>
+      <onleft>113</onleft>
+      <onright>115</onright>
+    </control>
+    <control type="button" id="115">
+      <left>390</left>
+      <top>452</top>
+      <width>92</width>
+      <height>64</height>
+      <label>P</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>109</onup>
+      <ondown>121</ondown>
+      <onleft>114</onleft>
+      <onright>116</onright>
+    </control>
+    <control type="button" id="116">
+      <left>495</left>
+      <top>452</top>
+      <width>92</width>
+      <height>64</height>
+      <label>Q</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>110</onup>
+      <ondown>122</ondown>
+      <onleft>115</onleft>
+      <onright>117</onright>
+    </control>
+    <control type="button" id="117">
+      <left>600</left>
+      <top>452</top>
+      <width>92</width>
+      <height>64</height>
+      <label>R</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>111</onup>
+      <ondown>123</ondown>
+      <onleft>116</onleft>
+      <onright>500</onright>
+    </control>
+    <control type="button" id="118">
+      <left>75</left>
+      <top>528</top>
+      <width>92</width>
+      <height>64</height>
+      <label>S</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>112</onup>
+      <ondown>124</ondown>
+      <onleft>118</onleft>
+      <onright>119</onright>
+    </control>
+    <control type="button" id="119">
+      <left>180</left>
+      <top>528</top>
+      <width>92</width>
+      <height>64</height>
+      <label>T</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>113</onup>
+      <ondown>125</ondown>
+      <onleft>118</onleft>
+      <onright>120</onright>
+    </control>
+    <control type="button" id="120">
+      <left>285</left>
+      <top>528</top>
+      <width>92</width>
+      <height>64</height>
+      <label>U</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>114</onup>
+      <ondown>126</ondown>
+      <onleft>119</onleft>
+      <onright>121</onright>
+    </control>
+    <control type="button" id="121">
+      <left>390</left>
+      <top>528</top>
+      <width>92</width>
+      <height>64</height>
+      <label>V</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>115</onup>
+      <ondown>127</ondown>
+      <onleft>120</onleft>
+      <onright>122</onright>
+    </control>
+    <control type="button" id="122">
+      <left>495</left>
+      <top>528</top>
+      <width>92</width>
+      <height>64</height>
+      <label>W</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>116</onup>
+      <ondown>128</ondown>
+      <onleft>121</onleft>
+      <onright>123</onright>
+    </control>
+    <control type="button" id="123">
+      <left>600</left>
+      <top>528</top>
+      <width>92</width>
+      <height>64</height>
+      <label>X</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>117</onup>
+      <ondown>129</ondown>
+      <onleft>122</onleft>
+      <onright>500</onright>
+    </control>
+    <control type="button" id="124">
+      <left>75</left>
+      <top>604</top>
+      <width>92</width>
+      <height>64</height>
+      <label>Y</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>118</onup>
+      <ondown>130</ondown>
+      <onleft>124</onleft>
+      <onright>125</onright>
+    </control>
+    <control type="button" id="125">
+      <left>180</left>
+      <top>604</top>
+      <width>92</width>
+      <height>64</height>
+      <label>Z</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>119</onup>
+      <ondown>131</ondown>
+      <onleft>124</onleft>
+      <onright>126</onright>
+    </control>
+    <control type="button" id="126">
+      <left>285</left>
+      <top>604</top>
+      <width>92</width>
+      <height>64</height>
+      <label>[B]0[/B]</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>120</onup>
+      <ondown>132</ondown>
+      <onleft>125</onleft>
+      <onright>127</onright>
+    </control>
+    <control type="button" id="127">
+      <left>390</left>
+      <top>604</top>
+      <width>92</width>
+      <height>64</height>
+      <label>[B]1[/B]</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>121</onup>
+      <ondown>133</ondown>
+      <onleft>126</onleft>
+      <onright>128</onright>
+    </control>
+    <control type="button" id="128">
+      <left>495</left>
+      <top>604</top>
+      <width>92</width>
+      <height>64</height>
+      <label>[B]2[/B]</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>122</onup>
+      <ondown>134</ondown>
+      <onleft>127</onleft>
+      <onright>129</onright>
+    </control>
+    <control type="button" id="129">
+      <left>600</left>
+      <top>604</top>
+      <width>92</width>
+      <height>64</height>
+      <label>[B]3[/B]</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>123</onup>
+      <ondown>135</ondown>
+      <onleft>128</onleft>
+      <onright>500</onright>
+    </control>
+    <control type="button" id="130">
+      <left>75</left>
+      <top>680</top>
+      <width>92</width>
+      <height>64</height>
+      <label>[B]4[/B]</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>124</onup>
+      <ondown>136</ondown>
+      <onleft>130</onleft>
+      <onright>131</onright>
+    </control>
+    <control type="button" id="131">
+      <left>180</left>
+      <top>680</top>
+      <width>92</width>
+      <height>64</height>
+      <label>[B]5[/B]</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>125</onup>
+      <ondown>136</ondown>
+      <onleft>130</onleft>
+      <onright>132</onright>
+    </control>
+    <control type="button" id="132">
+      <left>285</left>
+      <top>680</top>
+      <width>92</width>
+      <height>64</height>
+      <label>[B]6[/B]</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>126</onup>
+      <ondown>136</ondown>
+      <onleft>131</onleft>
+      <onright>133</onright>
+    </control>
+    <control type="button" id="133">
+      <left>390</left>
+      <top>680</top>
+      <width>92</width>
+      <height>64</height>
+      <label>[B]7[/B]</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>127</onup>
+      <ondown>136</ondown>
+      <onleft>132</onleft>
+      <onright>134</onright>
+    </control>
+    <control type="button" id="134">
+      <left>495</left>
+      <top>680</top>
+      <width>92</width>
+      <height>64</height>
+      <label>[B]8[/B]</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>128</onup>
+      <ondown>136</ondown>
+      <onleft>133</onleft>
+      <onright>135</onright>
+    </control>
+    <control type="button" id="135">
+      <left>600</left>
+      <top>680</top>
+      <width>92</width>
+      <height>64</height>
+      <label>[B]9[/B]</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>129</onup>
+      <ondown>136</ondown>
+      <onleft>134</onleft>
+      <onright>500</onright>
+    </control>
+    <control type="button" id="136">
+      <left>75</left>
+      <top>770</top>
+      <width>230</width>
+      <height>55</height>
+      <label>Space</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>130</onup>
+      <ondown>14</ondown>
+      <onleft>137</onleft>
+      <onright>137</onright>
+    </control>
+    <control type="button" id="137">
+      <left>320</left>
+      <top>770</top>
+      <width>190</width>
+      <height>55</height>
+      <label>Delete</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>132</onup>
+      <ondown>14</ondown>
+      <onleft>136</onleft>
+      <onright>138</onright>
+    </control>
+    <control type="button" id="138">
+      <left>525</left>
+      <top>770</top>
+      <width>200</width>
+      <height>55</height>
+      <label>Clear</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>135</onup>
+      <ondown>14</ondown>
+      <onleft>137</onleft>
+      <onright>500</onright>
+    </control>
+    <control type="button" id="14">
+      <left>75</left>
+      <top>850</top>
+      <width>315</width>
+      <height>62</height>
+      <label>Search now</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>136</onup>
+      <ondown>15</ondown>
+      <onleft>15</onleft>
+      <onright>500</onright>
+    </control>
+    <control type="button" id="15">
+      <left>410</left>
+      <top>850</top>
+      <width>315</width>
+      <height>62</height>
+      <label>Recent searches</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>138</onup>
+      <ondown>16</ondown>
+      <onleft>14</onleft>
+      <onright>500</onright>
+    </control>
+    <control type="button" id="16">
+      <left>75</left>
+      <top>930</top>
+      <width>650</width>
+      <height>56</height>
+      <label>Voice / Amazon keyboard</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>14</onup>
+      <ondown>100</ondown>
+      <onleft>14</onleft>
+      <onright>500</onright>
+    </control>
+    <control type="button" id="19">
+      <left>1710</left>
+      <top>50</top>
+      <width>140</width>
+      <height>54</height>
+      <label>Close</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>19</onup>
+      <ondown>500</ondown>
+      <onleft>10</onleft>
+      <onright>10</onright>
+    </control>
+    <control type="label">
+      <left>795</left>
+      <top>183</top>
+      <width>950</width>
+      <height>40</height>
+      <label>TV shows</label>
+      <font>font30</font>
+      <textcolor>FFF5F3F8</textcolor>
+    </control>
+    <control type="list" id="500">
+      <left>795</left>
+      <top>225</top>
+      <width>1060</width>
+      <height>335</height>
+      <orientation>horizontal</orientation>
+      <scrolltime>160</scrolltime>
+      <onup>10</onup>
+      <ondown>501</ondown>
+      <onleft>105</onleft>
+      <onright>19</onright>
+      <itemlayout width="212" height="335">
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>204</width>
+          <height>284</height>
+          <texture colordiffuse="FF26212F" border="8">title-panel.png</texture>
+        </control>
+        <control type="image">
+          <left>4</left>
+          <top>4</top>
+          <width>196</width>
+          <height>276</height>
+          <texture colordiffuse="FFFFFFFF">$INFO[ListItem.Art(poster)]</texture>
+          <aspectratio>scale</aspectratio>
+        </control>
+        <control type="label">
+          <left>4</left>
+          <top>290</top>
+          <width>196</width>
+          <height>40</height>
+          <label>$INFO[ListItem.Label]</label>
+          <font>font12</font>
+          <textcolor>FFF5F3F8</textcolor>
+        </control>
+      </itemlayout>
+      <focusedlayout width="212" height="335">
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>204</width>
+          <height>284</height>
+          <texture colordiffuse="FF26212F" border="8">title-panel.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>204</width>
+          <height>284</height>
+          <texture colordiffuse="FF8754CF" border="8">title-panel.png</texture>
+          <visible>Control.HasFocus(500)</visible>
+        </control>
+        <control type="image">
+          <left>4</left>
+          <top>4</top>
+          <width>196</width>
+          <height>276</height>
+          <texture colordiffuse="FFFFFFFF">$INFO[ListItem.Art(poster)]</texture>
+          <aspectratio>scale</aspectratio>
+        </control>
+        <control type="label">
+          <left>4</left>
+          <top>290</top>
+          <width>196</width>
+          <height>40</height>
+          <label>$INFO[ListItem.Label]</label>
+          <font>font12</font>
+          <textcolor>FFF5F3F8</textcolor>
+        </control>
+      </focusedlayout>
+    </control>
+    <control type="label">
+      <left>795</left>
+      <top>603</top>
+      <width>950</width>
+      <height>40</height>
+      <label>Films</label>
+      <font>font30</font>
+      <textcolor>FFF5F3F8</textcolor>
+    </control>
+    <control type="list" id="501">
+      <left>795</left>
+      <top>645</top>
+      <width>1060</width>
+      <height>335</height>
+      <orientation>horizontal</orientation>
+      <scrolltime>160</scrolltime>
+      <onup>500</onup>
+      <ondown>10</ondown>
+      <onleft>105</onleft>
+      <onright>19</onright>
+      <itemlayout width="212" height="335">
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>204</width>
+          <height>284</height>
+          <texture colordiffuse="FF26212F" border="8">title-panel.png</texture>
+        </control>
+        <control type="image">
+          <left>4</left>
+          <top>4</top>
+          <width>196</width>
+          <height>276</height>
+          <texture colordiffuse="FFFFFFFF">$INFO[ListItem.Art(poster)]</texture>
+          <aspectratio>scale</aspectratio>
+        </control>
+        <control type="label">
+          <left>4</left>
+          <top>290</top>
+          <width>196</width>
+          <height>40</height>
+          <label>$INFO[ListItem.Label]</label>
+          <font>font12</font>
+          <textcolor>FFF5F3F8</textcolor>
+        </control>
+      </itemlayout>
+      <focusedlayout width="212" height="335">
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>204</width>
+          <height>284</height>
+          <texture colordiffuse="FF26212F" border="8">title-panel.png</texture>
+        </control>
+        <control type="image">
+          <left>0</left>
+          <top>0</top>
+          <width>204</width>
+          <height>284</height>
+          <texture colordiffuse="FF8754CF" border="8">title-panel.png</texture>
+          <visible>Control.HasFocus(501)</visible>
+        </control>
+        <control type="image">
+          <left>4</left>
+          <top>4</top>
+          <width>196</width>
+          <height>276</height>
+          <texture colordiffuse="FFFFFFFF">$INFO[ListItem.Art(poster)]</texture>
+          <aspectratio>scale</aspectratio>
+        </control>
+        <control type="label">
+          <left>4</left>
+          <top>290</top>
+          <width>196</width>
+          <height>40</height>
+          <label>$INFO[ListItem.Label]</label>
+          <font>font12</font>
+          <textcolor>FFF5F3F8</textcolor>
+        </control>
+      </focusedlayout>
+    </control>
+  </controls>
+</window>

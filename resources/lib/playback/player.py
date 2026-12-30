@@ -24,6 +24,8 @@ def listitem(url,label):
         if not is_addon_installed('inputstream.adaptive'): raise PlaybackError('Install and enable InputStream Adaptive for this DASH source.')
         item.setMimeType('application/dash+xml'); item.setProperty('inputstream','inputstream.adaptive')
     from resources.lib.playback.tracking import stamp
+    from resources.lib.playback.audio import unmute
+    unmute()
     stamp(item)
     return item
 

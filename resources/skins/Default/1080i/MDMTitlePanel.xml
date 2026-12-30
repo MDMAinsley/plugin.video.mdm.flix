@@ -16,68 +16,68 @@
       <animation effect="zoom" start="100" end="95" time="140" center="auto" condition="!String.IsEqual(Window(home).Property(mdm_title_from_home),true)">WindowClose</animation>
       <control type="image">
         <left>300</left>
-        <top>70</top>
+        <top>30</top>
         <width>1320</width>
-        <height>940</height>
+        <height>1020</height>
         <texture colordiffuse="FF18151F">mdm-white.png</texture>
       </control>
       <control type="image" id="12">
         <left>300</left>
-        <top>70</top>
+        <top>30</top>
         <width>1320</width>
-        <height>410</height>
+        <height>320</height>
         <texture colordiffuse="FFFFFFFF">$INFO[Window(home).Property(mdm_title_image)]</texture>
         <aspectratio>scale</aspectratio>
       </control>
       <control type="videowindow">
         <left>300</left>
-        <top>70</top>
+        <top>30</top>
         <width>1320</width>
-        <height>410</height>
+        <height>320</height>
         <visible>Player.HasVideo + !String.IsEmpty(Window(home).Property(mdm_preview_active))</visible>
       </control>
       <control type="image">
         <left>300</left>
-        <top>390</top>
+        <top>280</top>
         <width>1320</width>
-        <height>90</height>
+        <height>70</height>
         <texture colordiffuse="BB0B0A10">mdm-white.png</texture>
       </control>
       <control type="textbox" id="10">
         <left>350</left>
-        <top>498</top>
-        <width>1150</width>
-        <height>62</height>
+        <top>365</top>
+        <width>1190</width>
+        <height>55</height>
         <font>font45</font>
         <textcolor>FFF5F3F8</textcolor>
       </control>
       <control type="label" id="13">
         <left>350</left>
-        <top>564</top>
+        <top>425</top>
         <width>1190</width>
-        <height>36</height>
+        <height>35</height>
         <font>font12</font>
         <textcolor>FFF5F3F8</textcolor>
       </control>
       <control type="textbox" id="11">
         <left>350</left>
-        <top>700</top>
+        <top>550</top>
         <width>1220</width>
-        <height>100</height>
+        <height>70</height>
         <font>font12</font>
         <textcolor>FFF5F3F8</textcolor>
       </control>
       <control type="label" id="14">
-        <left>350</left>
-        <top>888</top>
-        <width>900</width>
-        <height>36</height>
+        <left>650</left>
+        <top>984</top>
+        <width>660</width>
+        <height>35</height>
         <font>font10</font>
         <textcolor>FFF5F3F8</textcolor>
       </control>
       <control type="label" id="112">
         <left>725</left>
-        <top>436</top>
+        <top>305</top>
         <width>430</width>
         <height>38</height>
         <font>font12</font>
@@ -88,7 +88,7 @@
       </control>
       <control type="image" id="113">
         <left>1165</left>
-        <top>440</top>
+        <top>309</top>
         <width>30</width>
         <height>30</height>
         <texture colordiffuse="FFFFFFFF">$INFO[Window(home).Property(mdm_title_up_icon)]</texture>
@@ -97,9 +97,9 @@
       </control>
       <control type="button" id="101">
         <left>350</left>
-        <top>612</top>
+        <top>475</top>
         <width>560</width>
-        <height>66</height>
+        <height>62</height>
         <label>Play</label>
         <font>font12</font>
         <align>center</align>
@@ -115,9 +115,9 @@
       </control>
       <control type="button" id="102">
         <left>930</left>
-        <top>612</top>
+        <top>475</top>
         <width>640</width>
-        <height>66</height>
+        <height>62</height>
         <label>Play (Source Select)</label>
         <font>font12</font>
         <align>center</align>
@@ -133,9 +133,9 @@
       </control>
       <control type="button" id="201">
         <left>350</left>
-        <top>810</top>
+        <top>635</top>
         <width>270</width>
-        <height>62</height>
+        <height>58</height>
         <label>+ My List</label>
         <font>font12</font>
         <align>center</align>
@@ -145,33 +145,15 @@
         <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
         <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
         <onup>101</onup>
-        <ondown>104</ondown>
+        <ondown>300</ondown>
         <onleft>205</onleft>
         <onright>202</onright>
       </control>
       <control type="button" id="202">
         <left>640</left>
-        <top>810</top>
+        <top>635</top>
         <width>210</width>
-        <height>62</height>
-        <label>Like</label>
-        <font>font12</font>
-        <align>center</align>
-        <aligny>center</aligny>
-        <textcolor>FFF5F3F8</textcolor>
-        <focusedcolor>FFFFFFFF</focusedcolor>
-        <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
-        <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
-        <onup>101</onup>
-        <ondown>104</ondown>
-        <onleft>201</onleft>
-        <onright>203</onright>
-      </control>
-      <control type="button" id="203">
-        <left>870</left>
-        <top>810</top>
-        <width>210</width>
-        <height>62</height>
+        <height>58</height>
         <label>Rate</label>
         <font>font12</font>
         <align>center</align>
@@ -180,17 +162,35 @@
         <focusedcolor>FFFFFFFF</focusedcolor>
         <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
         <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+        <onup>101</onup>
+        <ondown>300</ondown>
+        <onleft>201</onleft>
+        <onright>203</onright>
+      </control>
+      <control type="button" id="203">
+        <left>870</left>
+        <top>635</top>
+        <width>210</width>
+        <height>58</height>
+        <label>Other lists</label>
+        <font>font12</font>
+        <align>center</align>
+        <aligny>center</aligny>
+        <textcolor>FFF5F3F8</textcolor>
+        <focusedcolor>FFFFFFFF</focusedcolor>
+        <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+        <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
         <onup>102</onup>
-        <ondown>104</ondown>
+        <ondown>300</ondown>
         <onleft>202</onleft>
         <onright condition="Control.IsVisible(204)">204</onright>
         <onright condition="!Control.IsVisible(204)">205</onright>
       </control>
       <control type="button" id="204">
         <left>1100</left>
-        <top>810</top>
+        <top>635</top>
         <width>220</width>
-        <height>62</height>
+        <height>58</height>
         <label>Episodes</label>
         <font>font12</font>
         <align>center</align>
@@ -200,15 +200,15 @@
         <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
         <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
         <onup>102</onup>
-        <ondown>206</ondown>
+        <ondown>300</ondown>
         <onleft>203</onleft>
         <onright>205</onright>
       </control>
       <control type="button" id="205">
         <left>1340</left>
-        <top>810</top>
+        <top>635</top>
         <width>230</width>
-        <height>62</height>
+        <height>58</height>
         <label>More Like This</label>
         <font>font12</font>
         <align>center</align>
@@ -218,14 +218,14 @@
         <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
         <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
         <onup>102</onup>
-        <ondown>206</ondown>
+        <ondown>300</ondown>
         <onleft condition="Control.IsVisible(204)">204</onleft>
         <onright>201</onright>
         <onleft condition="!Control.IsVisible(204)">203</onleft>
       </control>
       <control type="button" id="104">
         <left>350</left>
-        <top>936</top>
+        <top>975</top>
         <width>270</width>
         <height>54</height>
         <label>Watch Trailer</label>
@@ -236,14 +236,14 @@
         <focusedcolor>FFFFFFFF</focusedcolor>
         <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
         <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
-        <onup>201</onup>
+        <onup>301</onup>
         <ondown>101</ondown>
         <onleft>206</onleft>
         <onright>206</onright>
       </control>
       <control type="button" id="206">
         <left>1340</left>
-        <top>936</top>
+        <top>975</top>
         <width>230</width>
         <height>54</height>
         <label>More options</label>
@@ -254,14 +254,14 @@
         <focusedcolor>FFFFFFFF</focusedcolor>
         <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
         <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
-        <onup>205</onup>
+        <onup>301</onup>
         <ondown>102</ondown>
         <onleft>104</onleft>
         <onright>104</onright>
       </control>
       <control type="button" id="105">
         <left>1470</left>
-        <top>88</top>
+        <top>45</top>
         <width>120</width>
         <height>56</height>
         <label>Close</label>
@@ -279,34 +279,169 @@
       </control>
       <animation effect="slide" start="-245,-35" end="0,0" time="180" tween="cubic" easing="out" condition="String.IsEqual(Window(home).Property(mdm_title_from_home),true)">WindowOpen</animation>
       <animation effect="slide" start="0,0" end="-245,-35" time="180" tween="cubic" easing="out" condition="String.IsEqual(Window(home).Property(mdm_title_from_home),true)">WindowClose</animation>
+      <control type="button" id="300">
+        <left>350</left>
+        <top>715</top>
+        <width>340</width>
+        <height>54</height>
+        <label>Season</label>
+        <font>font13</font>
+        <align>center</align>
+        <aligny>center</aligny>
+        <textcolor>FFF5F3F8</textcolor>
+        <focusedcolor>FFFFFFFF</focusedcolor>
+        <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+        <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+        <onup>204</onup>
+        <ondown>301</ondown>
+        <onleft>201</onleft>
+        <onright>301</onright>
+      </control>
+      <control type="label" id="302">
+        <left>720</left>
+        <top>722</top>
+        <width>810</width>
+        <height>40</height>
+        <label>Episodes</label>
+        <font>font13</font>
+        <textcolor>FFF5F3F8</textcolor>
+      </control>
+      <control type="list" id="301">
+        <left>350</left>
+        <top>785</top>
+        <width>1220</width>
+        <height>180</height>
+        <orientation>vertical</orientation>
+        <scrolltime>160</scrolltime>
+        <onup>300</onup>
+        <ondown>104</ondown>
+        <onleft>300</onleft>
+        <onright>300</onright>
+        <itemlayout width="1220" height="90">
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>1220</width>
+            <height>85</height>
+            <texture colordiffuse="FF26212F">mdm-white.png</texture>
+          </control>
+          <control type="image">
+            <left>5</left>
+            <top>5</top>
+            <width>130</width>
+            <height>73</height>
+            <texture colordiffuse="FFFFFFFF">$INFO[ListItem.Art(thumb)]</texture>
+            <aspectratio>scale</aspectratio>
+          </control>
+          <control type="label">
+            <left>155</left>
+            <top>8</top>
+            <width>1040</width>
+            <height>34</height>
+            <label>$INFO[ListItem.Label]</label>
+            <font>font13</font>
+            <textcolor>FFF5F3F8</textcolor>
+          </control>
+          <control type="label">
+            <left>155</left>
+            <top>43</top>
+            <width>1040</width>
+            <height>32</height>
+            <label>$INFO[ListItem.Label2]</label>
+            <font>font12</font>
+            <textcolor>FFF5F3F8</textcolor>
+          </control>
+          <control type="progress">
+            <left>5</left>
+            <top>76</top>
+            <width>130</width>
+            <height>4</height>
+            <info>ListItem.Property(progress)</info>
+            <midtexture colordiffuse="FF8754CF">mdm-white.png</midtexture>
+            <texturebg colordiffuse="FF55505E">mdm-white.png</texturebg>
+          </control>
+        </itemlayout>
+        <focusedlayout width="1220" height="90">
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>1220</width>
+            <height>85</height>
+            <texture colordiffuse="FF26212F">mdm-white.png</texture>
+          </control>
+          <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>1220</width>
+            <height>85</height>
+            <texture colordiffuse="FF8754CF">mdm-white.png</texture>
+            <visible>Control.HasFocus(301)</visible>
+          </control>
+          <control type="image">
+            <left>5</left>
+            <top>5</top>
+            <width>130</width>
+            <height>73</height>
+            <texture colordiffuse="FFFFFFFF">$INFO[ListItem.Art(thumb)]</texture>
+            <aspectratio>scale</aspectratio>
+          </control>
+          <control type="label">
+            <left>155</left>
+            <top>8</top>
+            <width>1040</width>
+            <height>34</height>
+            <label>$INFO[ListItem.Label]</label>
+            <font>font13</font>
+            <textcolor>FFF5F3F8</textcolor>
+          </control>
+          <control type="label">
+            <left>155</left>
+            <top>43</top>
+            <width>1040</width>
+            <height>32</height>
+            <label>$INFO[ListItem.Label2]</label>
+            <font>font12</font>
+            <textcolor>FFF5F3F8</textcolor>
+          </control>
+          <control type="progress">
+            <left>5</left>
+            <top>76</top>
+            <width>130</width>
+            <height>4</height>
+            <info>ListItem.Property(progress)</info>
+            <midtexture colordiffuse="FF8754CF">mdm-white.png</midtexture>
+            <texturebg colordiffuse="FF55505E">mdm-white.png</texturebg>
+          </control>
+        </focusedlayout>
+      </control>
     </control>
-  <control type="group">
-  <visible>!String.IsEmpty(Window(home).Property(mdm_trailer_loading))</visible>
-  <control type="image">
-    <left>755</left>
-    <top>920</top>
-    <width>410</width>
-    <height>72</height>
-    <texture colordiffuse="FF18151F" border="8">title-panel.png</texture>
-  </control>
-  <control type="image">
-    <left>767</left>
-    <top>940</top>
-    <width>4</width>
-    <height>32</height>
-    <texture colordiffuse="FF8754CF" border="8">title-panel.png</texture>
-  </control>
-  <control type="label">
-    <left>785</left>
-    <top>920</top>
-    <width>360</width>
-    <height>72</height>
-    <font>font12</font>
-    <label>Trailer loading...</label>
-    <align>center</align>
-    <aligny>center</aligny>
-    <textcolor>FFF5F3F8</textcolor>
-  </control>
-</control>
+    <control type="group">
+      <visible>!String.IsEmpty(Window(home).Property(mdm_trailer_loading))</visible>
+      <control type="image">
+        <left>755</left>
+        <top>920</top>
+        <width>410</width>
+        <height>72</height>
+        <texture colordiffuse="FF18151F" border="8">title-panel.png</texture>
+      </control>
+      <control type="image">
+        <left>767</left>
+        <top>940</top>
+        <width>4</width>
+        <height>32</height>
+        <texture colordiffuse="FF8754CF" border="8">title-panel.png</texture>
+      </control>
+      <control type="label">
+        <left>785</left>
+        <top>920</top>
+        <width>360</width>
+        <height>72</height>
+        <font>font12</font>
+        <label>Trailer loading...</label>
+        <align>center</align>
+        <aligny>center</aligny>
+        <textcolor>FFF5F3F8</textcolor>
+      </control>
+    </control>
   </controls>
 </window>

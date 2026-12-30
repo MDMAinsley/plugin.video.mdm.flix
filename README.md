@@ -199,3 +199,14 @@ action opens the MDM repository so the user can choose the tested build.
 
 The setup check confirms local configuration, not online availability. It does
 not sign into Google or request/replace user account credentials.
+
+
+### Player and search review (0.17.47)
+
+The MDM player bottom bar contains transport, Episodes, Audio & Subtitles, Next Episode and player settings. Audio/subtitle changes use the actual active stream indices; subtitle downloads use Kodi’s configured subtitle service. Episode navigation stays available independently of intro/outro prompt toggles.
+
+The title sheet includes an inline season chooser, aired episodes and saved viewing progress. Play and Play (Source Select) remain explicit. Rate opens Clear rating plus 1/10–10/10. My List toggles the selected Local/MDBList watchlist immediately and retains the existing verified sync queue. Other lists, including the hold/menu action on My List, are clearly device-local.
+
+Search shows only TV shows and films, preserves catalogue relevance order, and waits five idle seconds before querying. A single worker coalesces edits and discards stale responses. Recent searches and already-loaded titles provide completion suggestions. Desktop typing works directly in the field; the visible keyboard supports remotes. When Android voice search is enabled the existing Amazon helper opens automatically, and remains available from its button.
+
+Normal video and explicit trailers unmute at handoff/startup. Only an owned automatic preview can remain muted; UP enables audio. MDM Subs 0.2.1 and the confirmed YouTube 7.4.4a+mdm.2 build are required dependencies. Existing subtitle-service preferences are preserved.

@@ -58,6 +58,11 @@ class Router:
             from resources.lib.playback.episode_ui import settings
             settings(nav,self.addon)
 
+        elif action in ('player_audio', 'player_episodes', 'player_next'):
+            from resources.lib.playback.player_menu import show
+            show(self.addon,self.core,action)
+            return
+
         elif action == 'player_timings':
             from resources.lib.playback.player_timings import show
             show(self.addon,self.core)
@@ -194,8 +199,10 @@ class Router:
             return
 
         elif action == ACTION_SEARCH:
-            from resources.lib.catalogue.browse import show
-            show(nav, self.addon, self.core, dict(self.params, action="search_all"))
+            if nav.handle >= 0:nav.end(cache=False)
+            from resources.lib.catalogue.search_screen import show
+            show(nav, self.addon, self.core, self.params)
+            return
 
         elif action == ACTION_TOOLS:
             from resources.lib.menus.tools import show
