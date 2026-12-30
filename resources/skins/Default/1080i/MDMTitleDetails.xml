@@ -45,7 +45,7 @@
       </control>
       <control type="textbox" id="10">
         <left>350</left>
-        <top>365</top>
+        <top>357</top>
         <width>1190</width>
         <height>55</height>
         <font>font45</font>
@@ -53,7 +53,7 @@
       </control>
       <control type="label" id="13">
         <left>350</left>
-        <top>425</top>
+        <top>415</top>
         <width>1190</width>
         <height>35</height>
         <font>font12</font>
@@ -61,9 +61,9 @@
       </control>
       <control type="textbox" id="11">
         <left>350</left>
-        <top>550</top>
+        <top>533</top>
         <width>1220</width>
-        <height>70</height>
+        <height>66</height>
         <font>font12</font>
         <textcolor>FFF5F3F8</textcolor>
       </control>
@@ -97,9 +97,9 @@
       </control>
       <control type="button" id="101">
         <left>350</left>
-        <top>475</top>
+        <top>459</top>
         <width>560</width>
-        <height>62</height>
+        <height>60</height>
         <label>Play</label>
         <font>font12</font>
         <align>center</align>
@@ -115,9 +115,9 @@
       </control>
       <control type="button" id="102">
         <left>930</left>
-        <top>475</top>
+        <top>459</top>
         <width>640</width>
-        <height>62</height>
+        <height>60</height>
         <label>Play (Source Select)</label>
         <font>font12</font>
         <align>center</align>
@@ -133,9 +133,9 @@
       </control>
       <control type="button" id="201">
         <left>350</left>
-        <top>635</top>
+        <top>615</top>
         <width>270</width>
-        <height>58</height>
+        <height>54</height>
         <label>+ My List</label>
         <font>font12</font>
         <align>center</align>
@@ -151,9 +151,9 @@
       </control>
       <control type="button" id="202">
         <left>640</left>
-        <top>635</top>
+        <top>615</top>
         <width>210</width>
-        <height>58</height>
+        <height>54</height>
         <label>Rate</label>
         <font>font12</font>
         <align>center</align>
@@ -169,9 +169,9 @@
       </control>
       <control type="button" id="203">
         <left>870</left>
-        <top>635</top>
+        <top>615</top>
         <width>210</width>
-        <height>58</height>
+        <height>54</height>
         <label>Other lists</label>
         <font>font12</font>
         <align>center</align>
@@ -188,9 +188,9 @@
       </control>
       <control type="button" id="204">
         <left>1100</left>
-        <top>635</top>
+        <top>615</top>
         <width>220</width>
-        <height>58</height>
+        <height>54</height>
         <label>Episodes</label>
         <font>font12</font>
         <align>center</align>
@@ -206,9 +206,9 @@
       </control>
       <control type="button" id="205">
         <left>1340</left>
-        <top>635</top>
+        <top>615</top>
         <width>230</width>
-        <height>58</height>
+        <height>54</height>
         <label>More Like This</label>
         <font>font12</font>
         <align>center</align>
@@ -281,9 +281,9 @@
       <animation effect="slide" start="0,0" end="-245,-35" time="180" tween="cubic" easing="out" condition="String.IsEqual(Window(home).Property(mdm_title_from_home),true)">WindowClose</animation>
       <control type="button" id="300">
         <left>350</left>
-        <top>715</top>
+        <top>689</top>
         <width>340</width>
-        <height>54</height>
+        <height>48</height>
         <label>Season</label>
         <font>font13</font>
         <align>center</align>
@@ -299,7 +299,7 @@
       </control>
       <control type="label" id="302">
         <left>720</left>
-        <top>722</top>
+        <top>694</top>
         <width>810</width>
         <height>40</height>
         <label>Episodes</label>
@@ -416,7 +416,7 @@
       </control>
       <control type="image">
         <left>650</left>
-        <top>732</top>
+        <top>704</top>
         <width>22</width>
         <height>18</height>
         <texture>buttons/spinctrl/arrow-light-down.png</texture>
