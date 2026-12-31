@@ -54,7 +54,7 @@ def command(model, action):
         params=dict(model['target'], action=action, resume_mode='resume')
         return ('PlayMedia' if action=='autoplay' else 'ActivateWindow'),params
     if action=='episodes':return 'ActivateWindow',dict(action='tv_seasons',tmdb_id=model['identifier'],progress_labels='1')
-    if action=='related':return 'ActivateWindow',dict(action='title_related',media_type=model['media'],tmdb_id=model['identifier'])
+    if action=='related':return 'RunPlugin',dict(action='title_related',media_type=model['media'],tmdb_id=model['identifier'])
     if action=='trailer':return 'RunPlugin',dict(action='trailer_play',media_type=model['media'],tmdb_id=model['identifier'])
     return None
 
@@ -98,6 +98,19 @@ def show(nav, addon, core, params):
             home.setProperty('mdm_title_up_icon',str(Path(__file__).resolve().parents[1]/'skins/Default/media'/icon))
             home.setProperty('mdm_title_preview',json.dumps(dict(media=model['media'],id=model['identifier'],dialog=xbmcgui.getCurrentWindowDialogId(),nonce=uuid4().hex)))
             self.setFocusId(101 if model['target'] else 204)
+        def pause_preview(self):
+            home.clearProperty('mdm_title_preview')
+            if quiesce():return True
+            self.restore_preview()
+            xbmcgui.Dialog().notification('MDM Flix','The trailer is closing. Please try again.')
+            return False
+        def restore_preview(self):
+            home.setProperty('mdm_title_image',model['image'] or '')
+            home.setProperty('mdm_title_from_home',origin_home)
+            key=home.getProperty('mdm_trailer_key')
+            icon='up-firetv.png' if key=='firetv' else 'up-keyboard.png'
+            home.setProperty('mdm_title_up_icon',str(Path(__file__).resolve().parents[1]/'skins/Default/media'/icon))
+            home.setProperty('mdm_title_preview',json.dumps(dict(media=model['media'],id=model['identifier'],dialog=self.window_id,nonce=uuid4().hex)))
         def refresh_personal(self):
             try:
                 saved,rating=personal.value(model['media'],model['identifier'])
@@ -108,8 +121,15 @@ def show(nav, addon, core, params):
             self.getControl(202).setLabel(f'Rate · {rating}/10' if rating else 'Rate')
             self.getControl(14).setLabel(backend+(f'  ·  Your rating: {rating}/10' if rating else ''))
         def onClick(self, control):
-            actions={101:'autoplay',102:'sources',104:'trailer',205:'related'}
+            actions={101:'autoplay',102:'sources',104:'trailer'}
             if control in actions:self.choice=actions[control];self.close();return
+            if control==205:
+                if not self.pause_preview():return
+                from resources.lib.catalogue.title_children import related
+                outcome=related(nav,addon,core,dict(media_type=model['media'],tmdb_id=model['identifier']),model['title'])
+                if outcome:self.choice='navigated';self.close()
+                else:self.restore_preview();self.setFocusId(205)
+                return
             if control==105:self.close();return
             if control==204:self.setFocusId(300);return
             if control==300:
@@ -120,9 +140,15 @@ def show(nav, addon, core, params):
                 index=self.getControl(301).getSelectedPosition()
                 if not 0<=index<len(self.episode_rows):return
                 episode=self.episode_rows[index]
-                if not episode['aired']:return
-                model['target']=dict(media_type='episode',tmdb_id=model['identifier'],season=self.selected_season,episode=episode['episode'])
-                self.choice='autoplay';self.close();return
+                if not self.pause_preview():return
+                from resources.lib.catalogue.title_children import episode as episode_details
+                choice=episode_details(addon,model['title'],self.selected_season,episode,model['identifier'])
+                if choice:
+                    model['target']=dict(media_type='episode',tmdb_id=model['identifier'],season=self.selected_season,episode=episode['episode'])
+                    self.choice=choice;self.close()
+                else:
+                    self.restore_preview();self.setFocusId(301)
+                return
             if control==203:self.other_lists();return
             if control==206:
                 if model['target']:
@@ -182,6 +208,7 @@ def show(nav, addon, core, params):
                 request_fullscreen();self.choice='promoted';self.close()
     dialog=Panel('MDMTitleDetails.xml',str(Path(__file__).resolve().parents[2]),'Default','1080i')
     home.setProperty('mdm_title_from_home','true' if xbmcgui.getCurrentWindowId()==10000 and home.getProperty('mdm_home_mode')=='Full' else 'false')
+    origin_home=home.getProperty('mdm_title_from_home')
     try:
         dialog.show();monitor=xbmc.Monitor()
         while not dialog.closed and not monitor.waitForAbort(.1):dialog.tick()
@@ -191,7 +218,7 @@ def show(nav, addon, core, params):
         home.clearProperty('mdm_title_from_home')
         home.clearProperty('mdm_title_image')
         home.clearProperty('mdm_title_up_icon')
-    if dialog.choice in (None,'promoted'):return dialog.choice
+    if dialog.choice in (None,'promoted','navigated'):return dialog.choice
     if not quiesce():
         xbmcgui.Dialog().notification('MDM Flix','The trailer is closing. Please try Play again.');return
     choice=dialog.choice
@@ -206,18 +233,8 @@ def show(nav, addon, core, params):
 
 
 def related(nav, addon, core, params):
-    from resources.lib.catalogue.browse import info,artwork
-    from resources.lib.catalogue.cards import add_title
-    client=TMDB(addon,core);media='movie' if params.get('media_type')=='movie' else 'tv';identifier=number(params.get('tmdb_id'),1)
-    try:
-        data=client.request(f'{media}/{identifier}/recommendations',{'page':number(params.get('page',1),1,500)},field='results')
-        for raw in data['results'][:20]:
-            if isinstance(raw,dict) and raw.get('adult') is not True and type(raw.get('id')) is int:
-                details=info(raw,'movie' if media=='movie' else 'tvshow');add_title(nav,addon,details['title'],media,raw['id'],artwork=artwork(raw,addon=addon),info=details)
-        page=number(params.get('page',1),1,500)
-        if page<min(data.get('total_pages',1),500):nav.add_folder('More titles','title_related',params=dict(media_type=media,tmdb_id=identifier,page=page+1))
-    except CatalogueError:xbmcgui.Dialog().notification('MDM Flix','Similar titles are unavailable. Please try again.')
-    nav.end('movies' if media=='movie' else 'tvshows')
+    from resources.lib.catalogue.title_children import related as show_related
+    return show_related(nav,addon,core,params)
 
 
 def episode_rows(addon,core,model,season):
@@ -239,5 +256,5 @@ def episode_rows(addon,core,model,season):
         aired=isinstance(raw.get('air_date'),str) and bool(raw['air_date']) and raw['air_date']<=today
         if not aired:detail+=' · Not yet aired'
         image=TMDB.image(raw.get('still_path'),'w500') or model['image']
-        rows.append(dict(episode=n,label=str(n)+'. '+str(raw.get('name') or 'Episode '+str(n)),detail=detail.strip(' ·'),image=image,progress=progress,aired=aired))
+        rows.append(dict(name=str(raw.get('name') or 'Episode '+str(n)),plot=str(raw.get('overview') or ''),episode=n,label=str(n)+'. '+str(raw.get('name') or 'Episode '+str(n)),detail=detail.strip(' ·'),image=image,progress=progress,aired=aired))
     return rows

@@ -2,6 +2,7 @@
 <settings>
   <category label="General">
     <setting id="scraper_provider" type="select" label="Scraper Provider" values="Auto|MDM Link|CocoScrapers" default="Auto" />
+    <setting type="action" label="Kodi audio and subtitle language preferences" action="ActivateWindow(playersettings,language)" />
     <setting id="playback_mode" type="select" label="Playback Mode" values="Source Select|Autoplay" default="Source Select" />
     <setting id="autoplay_attempts" type="select" label="Autoplay attempts (per quality with fallback)" values="1|2|3|5|10" default="3" />
     <setting id="last_autoplay_summary" type="text" label="Legacy Autoplay summary (unused)" default="" visible="false" />

@@ -60,6 +60,8 @@ def audio(addon):
             self.getControl(100).setEnabled(bool(self.streams));self.setFocusId(100 if self.streams else 101)
         def onClick(self,c):
             if c==105:self.close();return
+            if c==106:
+                self.close();xbmc.executebuiltin('ActivateWindow(playersettings,language)');return
             if not same():self.close();return
             if c==104:
                 self.close();xbmc.executebuiltin('ActivateWindow(subtitlesearch)');return

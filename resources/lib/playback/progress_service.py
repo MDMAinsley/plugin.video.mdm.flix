@@ -74,6 +74,8 @@ class Observer(xbmc.Player):
         started(self)
         try:candidate=tracking.read(self.getPlayingItem()) if self.isPlayingVideo() else None
         except RuntimeError:candidate=None
+        from resources.lib.playback.language_preferences import apply
+        apply(self,candidate)
         from resources.lib.playback.display import publish
         publish(candidate)
         from resources.lib.playback import next_prompt

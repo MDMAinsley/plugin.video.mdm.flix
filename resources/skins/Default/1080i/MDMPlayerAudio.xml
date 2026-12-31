@@ -158,7 +158,7 @@
     <control type="button" id="104">
       <left>310</left>
       <top>850</top>
-      <width>600</width>
+      <width>420</width>
       <height>62</height>
       <label>Download subtitles</label>
       <font>font13</font>
@@ -171,12 +171,12 @@
       <onup>101</onup>
       <ondown>100</ondown>
       <onleft>105</onleft>
-      <onright>105</onright>
+      <onright>106</onright>
     </control>
     <control type="button" id="105">
-      <left>995</left>
+      <left>1290</left>
       <top>850</top>
-      <width>600</width>
+      <width>305</width>
       <height>62</height>
       <label>Done</label>
       <font>font13</font>
@@ -188,8 +188,26 @@
       <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
       <onup>101</onup>
       <ondown>100</ondown>
-      <onleft>104</onleft>
+      <onleft>106</onleft>
       <onright>104</onright>
+    </control>
+    <control type="button" id="106">
+      <left>750</left>
+      <top>850</top>
+      <width>520</width>
+      <height>62</height>
+      <label>Kodi language preferences</label>
+      <font>font13</font>
+      <align>center</align>
+      <aligny>center</aligny>
+      <textcolor>FFF5F3F8</textcolor>
+      <focusedcolor>FFFFFFFF</focusedcolor>
+      <texturefocus colordiffuse="FF8754CF" border="8">title-panel.png</texturefocus>
+      <texturenofocus colordiffuse="FF26212F" border="8">title-panel.png</texturenofocus>
+      <onup>101</onup>
+      <ondown>100</ondown>
+      <onleft>104</onleft>
+      <onright>105</onright>
     </control>
   </controls>
 </window>
